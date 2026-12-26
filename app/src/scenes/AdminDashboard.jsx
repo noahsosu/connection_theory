@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import { QUESTIONS } from '../data/questions'
 import {
   deleteAdminSubmission,
@@ -27,6 +28,7 @@ function formatDate(value) {
 function Login({ onLogin }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -57,7 +59,7 @@ function Login({ onLogin }) {
           </label>
           <label>
             Password
-            <input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <div className="account-password-field"><input type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /><button className="password-visibility-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}<span>{showPassword ? "Hide" : "Show"}</span></button></div>
           </label>
           {error && <p className="admin-error" role="alert">{error}</p>}
           <button className="admin-primary" type="submit" disabled={busy}>
