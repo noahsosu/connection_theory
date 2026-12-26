@@ -72,3 +72,8 @@
   .admin-stat-grid { grid-template-columns: 1fr; }
   .admin-topbar, .admin-detail__header { align-items: flex-start; }
 }
+
+
+/* Keep the shared show/hide password control aligned in the legacy admin login. */
+.admin-form .account-password-field{width:100%}
+.admin-form .account-password-field>input{width:100%;box-sizing:border-box}
