@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import { getCurrentUser, loginAdminAccount, logoutAccount, readSession } from '../lib/platformAuth'
 import { QUESTION_LIBRARY } from '../data/questionLibrary'
 import {
@@ -33,6 +34,7 @@ function formatDate(value) {
 }
 
 function AdminLogin({ onLogin, error, busy }) {
+  const [showPassword, setShowPassword] = useState(false)
   return (
     <main className="platform-admin-shell">
       <section className="platform-admin-login">
@@ -41,7 +43,7 @@ function AdminLogin({ onLogin, error, busy }) {
         <p>Sign in with the designated platform-owner account. Customer accounts cannot access this area.</p>
         <form onSubmit={onLogin}>
           <label>Email<input type="email" name="email" autoComplete="username" required /></label>
-          <label>Password<input type="password" name="password" autoComplete="current-password" required /></label>
+          <label>Password<div className="account-password-field"><input type={showPassword ? "text" : "password"} name="password" autoComplete="current-password" required /><button className="password-visibility-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}<span>{showPassword ? "Hide" : "Show"}</span></button></div></label>
           {error && <p className="account-notice account-error" role="alert">{error}</p>}
           <button className="platform-button" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Open administrator dashboard'}</button>
         </form>
