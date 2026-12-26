@@ -192,3 +192,12 @@
 .experience-mode-option strong{font-size:14px}
 .experience-mode-option small{font-size:12px;line-height:1.5;color:#786a63}
 .builder-fields--group{grid-template-columns:1fr}
+
+
+/* Accessible password visibility controls shared by account and admin sign-in forms. */
+.account-password-field{position:relative;display:flex;align-items:center;width:100%}
+.account-password-field>input{flex:1;min-width:0;padding-right:76px!important}
+.password-visibility-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:4px 7px;border:0;border-radius:4px;background:transparent;color:var(--p-rose-dark,#75464a);font:600 11px var(--p-sans);cursor:pointer}
+.password-visibility-toggle:hover{background:#f8f0ed}
+.password-visibility-toggle:focus-visible{outline:2px solid var(--p-rose,#a66c70);outline-offset:2px}
+.account-form>label>small{font-size:10px;font-weight:400;line-height:1.5;color:var(--p-muted)}
