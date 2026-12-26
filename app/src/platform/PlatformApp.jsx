@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import { QUESTION_LIBRARY, QUESTION_LIBRARY_CATEGORIES } from '../data/questionLibrary'
 import { getCurrentUser, isAuthConfigured, loginAccount, logoutAccount, readSession, registerAccount, updateAccountName } from '../lib/platformAuth'
 import ExperienceImageFields from './ExperienceImageFields'
@@ -49,6 +50,7 @@ function PlatformApp({ route }) {
   const [accountNotice, setAccountNotice] = useState('')
   const [accountError, setAccountError] = useState('')
   const [accountBusy, setAccountBusy] = useState(false)
+  const [showAccountPassword, setShowAccountPassword] = useState(false)
   const [authLoading, setAuthLoading] = useState(true)
   const [user, setUser] = useState(null)
   const [settingsName, setSettingsName] = useState('')
@@ -170,6 +172,7 @@ function PlatformApp({ route }) {
     try {
       if (route === '/register') {
         if (publicSettings && (!publicSettings.allowRegistrations || publicSettings.maintenanceMode)) throw new Error('New registrations are temporarily unavailable. Please try again later.')
+        if (values.get('password') !== values.get('confirmPassword')) throw new Error('Your passwords do not match. Please check them and try again.')
         const result = await registerAccount({ name: values.get('name'), username: values.get('username'), password: values.get('password') })
         if (result.access_token) window.location.assign('/dashboard')
         else setAccountNotice('Your account is ready. Log in with your username and password.')
@@ -447,8 +450,9 @@ function PlatformApp({ route }) {
           {registering && publicSettings && (publicSettings.maintenanceMode || !publicSettings.allowRegistrations) && <p className="account-notice" role="status">New registrations are temporarily unavailable. Please try again later.</p>}
           <form className="account-form" onSubmit={handleAccountSubmit}>
             {registering && <label>Your name<input name="name" autoComplete="name" placeholder="Your name" minLength="2" maxLength="80" required /></label>}
-            <label>Username<input name="username" autoComplete="username" placeholder="Choose any username" minLength="1" maxLength="64" required /><small>Use a name that is easy to remember. Spaces and symbols are allowed. Usernames are unique.</small></label>
-            <label>Password<input name="password" type="password" autoComplete={registering ? 'new-password' : 'current-password'} minLength="8" placeholder="At least 8 characters" maxLength="72" required /></label>
+            <label>Username<input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Choose any username" minLength="1" maxLength="64" required /><small>Use a name that is easy to remember. Spaces and symbols are allowed. Usernames are unique.</small></label>
+            <label>Password<div className="account-password-field"><input name="password" type={showAccountPassword ? 'text' : 'password'} autoComplete={registering ? 'new-password' : 'current-password'} minLength="8" placeholder="At least 8 characters" maxLength="72" required /><button className="password-visibility-toggle" type="button" onClick={() => setShowAccountPassword((visible) => !visible)} aria-label={showAccountPassword ? 'Hide password' : 'Show password'} aria-pressed={showAccountPassword}>{showAccountPassword ? <EyeOff size={17} /> : <Eye size={17} />}<span>{showAccountPassword ? 'Hide' : 'Show'}</span></button></div>{registering && <small>Use at least 8 characters. You can show your password to check for typing mistakes.</small>}</label>
+            {registering && <label>Confirm password<div className="account-password-field"><input name="confirmPassword" type={showAccountPassword ? 'text' : 'password'} autoComplete="new-password" minLength="8" placeholder="Enter your password again" maxLength="72" required /><button className="password-visibility-toggle" type="button" onClick={() => setShowAccountPassword((visible) => !visible)} aria-label={showAccountPassword ? 'Hide passwords' : 'Show passwords'} aria-pressed={showAccountPassword}>{showAccountPassword ? <EyeOff size={17} /> : <Eye size={17} />}<span>{showAccountPassword ? 'Hide' : 'Show'}</span></button></div></label>
             <button className="platform-button" type="submit" disabled={!isAuthConfigured || accountBusy || (registering && (publicSettingsLoading || (publicSettings && (publicSettings.maintenanceMode || !publicSettings.allowRegistrations))))}>{accountBusy ? 'Please wait…' : registering ? 'Create account' : 'Log in'} <span>→</span></button>
             {accountError && <p className="account-notice account-error" role="alert">{accountError}</p>}
             {accountNotice && <p className="account-notice" role="status">{accountNotice}</p>}
