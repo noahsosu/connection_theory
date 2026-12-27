@@ -1,12 +1,10 @@
 import { useReducer } from 'react'
 
-const SCENE_ORDER = ['welcome', 'intro', 'characters', 'photoReaction', 'questionnaire']
+const SCENE_ORDER = ['welcome', 'characters', 'questionnaire']
 
 export const SCENES = {
   WELCOME: 'welcome',
-  INTRO: 'intro',
   CHARACTERS: 'characters',
-  PHOTO_REACTION: 'photoReaction',
   QUESTIONNAIRE: 'questionnaire',
   RESULTS: 'results',
   FINAL: 'final',
