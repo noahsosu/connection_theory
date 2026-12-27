@@ -22,6 +22,11 @@
   --color-ink: #2b2130;
   --color-ink-soft: #5c4b5e;
   --color-border: rgba(43, 33, 48, 0.08);
+  --color-burgundy: #8a2e43;
+  --color-burgundy-soft: #fadce4;
+  --color-gold: #b2495f;
+  --color-gold-soft: #f4c6d1;
+  --color-danger: #a33d46;
 
   --color-success: #6e9b6b;
   --color-warning: #d9a441;

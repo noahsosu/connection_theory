@@ -14,9 +14,9 @@ export default function CreatorAnswerFields({ questions = [], answers = {}, onCh
         <span className="creator-answer-count">{answered} of {questions.length} answered</span>
       </div>
       {questions.map((question, index) => (
-        <label className="creator-answer-row" key={question.id}>
+        <label className={answers[question.id] ? "creator-answer-row" : "creator-answer-row is-unanswered"} key={question.id}>
           <span><small>QUESTION {String(index + 1).padStart(2, '0')}</small><strong>{question.prompt}</strong></span>
-          <select value={answers[question.id] || ''} onChange={(event) => updateAnswer(question.id, event.target.value)}>
+          <select aria-invalid={!answers[question.id]} value={answers[question.id] || ''} onChange={(event) => updateAnswer(question.id, event.target.value)}>
             <option value="">Choose your answer</option>
             {question.options.map((option) => <option key={option.id} value={option.id}>{option.text}</option>)}
           </select>
