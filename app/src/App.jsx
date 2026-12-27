@@ -15,6 +15,7 @@ import PlatformApp from './platform/PlatformApp'
 import RecipientExperience from './platform/RecipientExperience'
 import ExperienceResults from './platform/ExperienceResults'
 import PlatformAdmin from './platform/PlatformAdmin'
+import RespondentIntroPreview from './platform/RespondentIntroPreview'
 
 function createSubmissionId() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID()
@@ -34,6 +35,8 @@ function App() {
   // Keep the original demonstration dashboard available at /demo-admin.
   if (path === '/admin') return <PlatformAdmin />
   if (path === '/demo-admin') return <AdminDashboard />
+  if (hostname.startsWith('connection-theory-') && path === '/__preview/respondent-intro/individual') return <RespondentIntroPreview experienceMode="individual" />
+  if (hostname.startsWith('connection-theory-') && path === '/__preview/respondent-intro/group') return <RespondentIntroPreview experienceMode="group" />
   const recipientMatch = path.match(/^\/(?:experience|e)\/([^/]+)$/)
   if (recipientMatch) return <RecipientExperience token={decodeURIComponent(recipientMatch[1])} />
   const resultsMatch = path.match(/^\/results\/([^/]+)$/)
