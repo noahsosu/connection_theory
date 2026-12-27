@@ -16,6 +16,15 @@ const HOST_ASIDES = [
   'That is one clue secured. Please try not to make my job look easy.',
 ]
 
+const GROUP_HOST_ASIDES = [
+  'I’m Kevin, your host. I have the floor and, technically, the group clipboard.',
+  'The crew is leaning forward. Or perhaps that is just me. Continue.',
+  'Your answer is now in the group case file. The notebook is getting impressive.',
+  'Excellent. The bigger picture is developing. My dramatic pause was intentional.',
+  'I am not judging the crew. I am observing with an extremely expressive face.',
+  'That is one more clue for the group file. Please try not to make my job look easy.',
+]
+
 export function isValidQuestion(question) {
   if (!question || typeof question.id !== 'string' || !question.id.trim()) return false
   if (typeof question.prompt !== 'string' || !question.prompt.trim()) return false
@@ -54,20 +63,30 @@ export function getQuestionnaireProgress(questions = [], answers = {}) {
 export function getKevinHostWelcome(experience = {}) {
   const creator = experience.creatorName?.trim() || 'the creator'
   const respondent = experience.recipientName?.trim() || 'our guest'
-  return `Welcome, ${respondent}. I’m Kevin, your host and chief investigator. You’re here to complete your side of the connection investigation for ${creator}. Their side is already on file, and I’ll be guiding you through the questions. Settle in; the case room is officially open.`
+  if (experience.experienceMode === 'group') {
+    return `Welcome to the crew, ${respondent}. I’m Kevin, your host and chief investigator. Your answers will help build the group’s case file for ${creator}. I’ll guide you through the questions; the bigger picture is up to the evidence.`
+  }
+  return `Welcome, ${respondent}. I’m Kevin, your host and chief investigator. You’re here to complete your side of the connection investigation for ${creator}. Their side is already on file, and I’ll guide you through the questions. Settle in; the case room is officially open.`
 }
 
 export function getKevinSubmissionMessage(experience = {}) {
-  const creator = experience.creatorName?.trim() || 'the other participant'
+  const creator = experience.creatorName?.trim() || 'the creator'
   const respondent = experience.recipientName?.trim() || 'you'
+  if (experience.experienceMode === 'group') {
+    return `That’s it, ${respondent}. Your answers are in the group case file for ${creator}. You’ve added another piece to the bigger picture. I’ll leave the final report to the evidence and the rest of the crew.`
+  }
   return `That’s it, ${respondent}. Your answers are officially on file, and you’ve completed your side of the connection check for ${creator}. I’ll pass the evidence to the case owner for comparison. You did your part; the next move is theirs. Kevin, your very invested host, is signing off for now.`
 }
 
-export function getKevinQuestionIntro(question, questionIndex = 0) {
+export function getKevinQuestionIntro(question, questionIndex = 0, experienceMode = 'individual') {
   const category = question?.category || 'custom'
-  const base = question?.kevinIntro
+  let base = question?.kevinIntro
     || `${DEFAULT_KEVIN_INTROS[category] || DEFAULT_KEVIN_INTROS.custom} Clue ${questionIndex + 1}: ${question?.prompt || 'A question without a prompt.'}`
-  const aside = HOST_ASIDES[Math.abs(questionIndex) % HOST_ASIDES.length]
+  if (experienceMode === 'group' && question?.id === 'q11') {
+    base = 'A bear in a trench coat with a magnifying glass has OPINIONS about comedy. Let’s see what your sense of humour adds to the group’s case file.'
+  }
+  const asides = experienceMode === 'group' ? GROUP_HOST_ASIDES : HOST_ASIDES
+  const aside = asides[Math.abs(questionIndex) % asides.length]
   return `${base} ${aside}`
 }
 
