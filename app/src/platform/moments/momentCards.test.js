@@ -27,6 +27,19 @@ describe('buildMomentCards', () => {
     expect(cards.map((card) => card.type)).toContain('group-roster')
     expect(cards.filter((card) => card.type === 'participant-spotlight')).toHaveLength(2)
     expect(cards.find((card) => card.type === 'group-overall').participantCount).toBe(2)
+    expect(cards.length).toBeGreaterThanOrEqual(12)
+    expect(cards.find((card) => card.type === 'group-roster').allPeople).toHaveLength(2)
+  })
+
+  it('paginates group scoreboards so every participant can be represented', () => {
+    const responses = Array.from({ length: 13 }, (_, index) => ({
+      id: `r${index}`, recipientName: `Person ${index}`, answers: { q1: 'a', q2: 'b' },
+    }))
+    const cards = buildMomentCards({ ...experience, experienceMode: 'group' }, responses)
+    const rosterPages = cards.filter((card) => card.type === 'group-roster')
+    expect(rosterPages).toHaveLength(3)
+    expect(rosterPages.reduce((count, card) => count + card.people.length, 0)).toBe(13)
+    expect(cards.filter((card) => card.type === 'participant-spotlight')).toHaveLength(13)
   })
 
   it('keeps each card scoped to the supplied experience', () => {
