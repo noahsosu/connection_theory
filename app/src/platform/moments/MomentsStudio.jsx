@@ -7,7 +7,7 @@ import './momentsStudio.css'
 export default function MomentsStudio({ experience, responses, onClose }) {
   const cards = useMemo(() => buildMomentCards(experience, responses), [experience, responses])
   const [activeId, setActiveId] = useState(cards[0]?.id || '')
-  const [selectedIds, setSelectedIds] = useState(() => (cards.find((card) => card.type === 'group-roster')?.allPeople || []).map((person) => person.id))
+  const [selectedIds, setSelectedIds] = useState([])
   const [previewUrl, setPreviewUrl] = useState('')
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
@@ -23,6 +23,14 @@ export default function MomentsStudio({ experience, responses, onClose }) {
       .catch((error) => { if (live) setNotice(error.message || 'Preview could not be generated.') })
     return () => { live = false }
   }, [activeCard, selectedIds])
+
+  function selectAllParticipants() {
+    setSelectedIds((activeCard?.allPeople || []).map((person) => person.id))
+  }
+
+  function clearParticipants() {
+    setSelectedIds([])
+  }
 
   function togglePerson(id) {
     setSelectedIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
@@ -79,7 +87,8 @@ export default function MomentsStudio({ experience, responses, onClose }) {
             {isRoster && (
               <div className="moments-roster-controls">
                 <strong>Choose whose scores appear</strong>
-                <p>Only selected participants will be included in the shared card.</p>
+                <p>Choose exactly whose scores appear. Nobody is selected until you choose.</p>
+                <div className="moments-roster-actions"><button type="button" onClick={selectAllParticipants}>Select all</button><button type="button" onClick={clearParticipants}>Clear</button><span>{selectedIds.length} selected</span></div>
                 <div className="moments-participant-options">
                   {activeCard.people.map((person) => (
                     <label key={person.id}><input type="checkbox" checked={selectedIds.includes(person.id)} onChange={() => togglePerson(person.id)} /><span>{person.name}</span><b>{person.score === null ? '—' : `${person.score}%`}</b></label>
