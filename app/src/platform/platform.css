@@ -303,3 +303,21 @@
 .experience-card-note--attention{color:var(--color-burgundy);font-weight:700}
 @media(max-width:600px){.builder-section-nav{gap:4px}.builder-section-nav a{gap:5px}.builder-section-nav .tracker-number{display:none}.builder-section-nav .tracker-label{font-size:9px}.builder-section-nav .tracker-meta{font-size:8px}}
 @media(max-width:480px){.image-slot-grid{grid-template-columns:1fr!important}.image-slot{grid-template-columns:100px minmax(0,1fr)}}
+
+/* Settings page grouping and compact live-preview disclosure */
+.settings-zone{margin-top:34px;padding-top:6px}
+.settings-zone--help{margin-top:44px;padding-top:28px;border-top:1px solid var(--color-border)}
+.settings-zone-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:12px}
+.settings-zone-heading p{font-size:10px;color:var(--p-muted)}
+.settings-suggestion-card{align-items:flex-start}
+.settings-suggestion-card>div{flex:0 0 220px}
+.settings-suggestion-card>form{flex:1;min-width:0}
+.settings-suggestion-card form label{display:grid;gap:7px;margin-bottom:12px;font-size:10px;font-weight:700}
+.settings-suggestion-card textarea,.settings-suggestion-card input,.settings-suggestion-card select{width:100%;padding:11px;border:1px solid var(--p-line);border-radius:6px;background:#fff;font:11px var(--p-sans)}
+.settings-suggestion-card textarea{min-height:78px;resize:vertical}
+.settings-suggestion-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.builder-look-section{scroll-margin-top:145px}
+.builder-preview-details>summary{display:none}
+.builder-preview-details[open]>.aside-sticky{display:block}
+@media(max-width:850px){.builder-preview-details>summary{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--color-burgundy-soft);border:1px solid var(--color-border);border-radius:8px;color:var(--color-burgundy);font-size:11px;font-weight:700;cursor:pointer}.builder-preview-details>summary span{font-size:9px;font-weight:500;color:var(--p-muted)}.builder-preview-details[open]>summary{border-radius:8px 8px 0 0}.builder-preview-details[open]>.aside-sticky{border-radius:0 0 8px 8px}.builder-preview-details:not([open]){border-radius:8px}}
+@media(max-width:600px){.settings-zone-heading{align-items:flex-start;flex-direction:column;gap:5px}.settings-suggestion-card>div{flex:auto}.settings-suggestion-card{gap:16px}.settings-suggestion-options{grid-template-columns:1fr}.builder-look-section{scroll-margin-top:130px}}
