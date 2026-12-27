@@ -65,7 +65,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
     const w = cover.width * scale
     const h = cover.height * scale
     ctx.drawImage(cover, (WIDTH - w) / 2, (HEIGHT - h) / 2, w, h)
-    ctx.fillStyle = 'rgba(35, 22, 33, .64)'
+    ctx.fillStyle = 'rgba(35, 22, 33, .48)'
     ctx.fillRect(0, 0, WIDTH, HEIGHT)
   } else {
     const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT)
@@ -99,6 +99,19 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   ctx.font = '700 100px Arial, sans-serif'
   const scoreText = card.displayValue || (card.score === null ? '—' : `${card.score}%`)
   ctx.fillText(scoreText, 76, 730)
+  ctx.save()
+  ctx.strokeStyle = 'rgba(198,155,99,.72)'
+  ctx.lineWidth = 12
+  ctx.beginPath()
+  ctx.arc(920, 675, 88, -Math.PI / 2, Math.PI * 1.5)
+  ctx.stroke()
+  if (card.score !== null) {
+    ctx.strokeStyle = '#c69b63'
+    ctx.beginPath()
+    ctx.arc(920, 675, 88, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * card.score / 100)
+    ctx.stroke()
+  }
+  ctx.restore()
   ctx.font = '600 34px Arial, sans-serif'
   ctx.fillStyle = muted
   wrapText(ctx, card.title, 80, 810, 900, 46, 2)
