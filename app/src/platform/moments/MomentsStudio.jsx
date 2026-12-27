@@ -25,8 +25,8 @@ export default function MomentsStudio({ experience, responses, onClose }) {
         if (!live) return
         setPreviewUrl(canvas.toDataURL('image/png'))
         canvas.toBlob((blob) => {
-          if (live && blob && typeof File !== 'undefined') {
-            setPreviewFile(new File([blob], `connection-theory-${activeCard.id}.png`, { type: 'image/png' }))
+          if (live && blob) {
+            setPreviewFile(typeof File !== 'undefined' ? new File([blob], `connection-theory-${activeCard.id}.png`, { type: 'image/png' }) : blob)
           }
         }, 'image/png')
       })
