@@ -32,7 +32,7 @@ function getOutlier(scores) {
   return valid.some((score) => Math.abs(score - mean) >= 25)
 }
 
-function buildCard({ id, type, title, subtitle, score, person, people, categoryScores, experience, responseId, mode, participantCount, spread, outlier }) {
+function buildCard({ id, type, title, subtitle, score, displayValue, person, people, categoryScores, experience, responseId, mode, participantCount, spread, outlier }) {
   const coverImage = experience.images?.cover || experience.coverImage || experience.cover_image_url || null
   const kevin = selectKevinMoment({
     mode,
@@ -46,7 +46,7 @@ function buildCard({ id, type, title, subtitle, score, person, people, categoryS
   })
   const theme = selectMomentTheme({ coverImage, experienceId: experience.id, cardType: type })
   return {
-    id, type, title, subtitle, score, scoreLabel: scoreLabel(score),
+    id, type, title, subtitle, score, displayValue: displayValue ?? (score === null ? '—' : `${score}%`), scoreLabel: scoreLabel(score),
     person: person || null, people: people || [], categoryScores: categoryScores || [],
     kevin, theme, experienceTitle: experience.title || 'Connection Theory experience',
     creatorName: experience.creatorName || 'The creator',
@@ -104,14 +104,14 @@ export function buildMomentCards(experience, responses = []) {
         id: `individual-${response.id}-shared`, type: 'shared-answers',
         title: `${comparison.sharedAnswers.length} answers matched`,
         subtitle: 'The moments you saw things the same way',
-        score, person, experience, responseId: response.id,
+        score, displayValue: String(comparison.sharedAnswers.length), person, experience, responseId: response.id,
         mode, participantCount: 1, spread: 0, outlier: false,
       }))
       cards.push(buildCard({
         id: `individual-${response.id}-differences`, type: 'different-answers',
         title: `${comparison.differences.length} answers differed`,
         subtitle: 'Different perspectives are part of the story',
-        score, person, experience, responseId: response.id,
+        score, displayValue: String(comparison.differences.length), person, experience, responseId: response.id,
         mode, participantCount: 1, spread: 0, outlier: false,
       }))
       const strongestCategory = Object.values(comparison.categoryScores || {}).filter((item) => item.score !== null).sort((a, b) => b.score - a.score)[0]
@@ -188,21 +188,21 @@ export function buildMomentCards(experience, responses = []) {
     id: 'group-range', type: 'group-range',
     title: `${spread} percentage-point spread`,
     subtitle: 'How close or different the group scores are',
-    score: overall, people, experience, responseId: 'group-range',
+    score: overall, displayValue: `${spread} pp`, people, experience, responseId: 'group-range',
     mode, participantCount, spread, outlier,
   }))
   cards.push(buildCard({
     id: 'group-standout', type: 'group-standout',
     title: 'The standout connection',
     subtitle: 'The highest individual score in the group',
-    score: validScores.length ? Math.max(...validScores) : null, people, experience, responseId: 'group-standout',
+    score: validScores.length ? Math.max(...validScores) : null, displayValue: validScores.length ? `${Math.max(...validScores)}%` : '—', people, experience, responseId: 'group-standout',
     mode, participantCount, spread, outlier,
   }))
   cards.push(buildCard({
     id: 'group-surprise', type: 'group-surprise',
     title: 'The unexpected result',
     subtitle: 'A look at the widest differences',
-    score: validScores.length ? Math.min(...validScores) : null, people, experience, responseId: 'group-surprise',
+    score: validScores.length ? Math.min(...validScores) : null, displayValue: validScores.length ? `${Math.min(...validScores)}%` : '—', people, experience, responseId: 'group-surprise',
     mode, participantCount, spread, outlier,
   }))
   cards.push(buildCard({
