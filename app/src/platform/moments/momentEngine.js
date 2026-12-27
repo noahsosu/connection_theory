@@ -113,11 +113,11 @@ export function selectKevinMoment(context = {}) {
 }
 
 export function selectMomentTheme({ coverImage, experienceId, cardType } = {}) {
-  if (typeof coverImage === 'string' && coverImage.trim()) {
-    return { type: 'cover', image: coverImage, backgroundId: null }
-  }
   const seed = [experienceId, cardType].join('|')
   const background = DEFAULT_BACKGROUNDS[stableHash(seed) % DEFAULT_BACKGROUNDS.length]
+  if (typeof coverImage === 'string' && coverImage.trim()) {
+    return { type: 'cover', image: coverImage, fallbackBackgroundId: background.id }
+  }
   return { type: 'default', image: null, ...background }
 }
 
