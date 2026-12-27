@@ -599,3 +599,13 @@
 .ct-kevin-signoff{font-size:7px;letter-spacing:.15em;font-weight:850;color:var(--color-burgundy)}.ct-kevin-signoff i{padding:0 5px;color:#b18a52;font-style:normal}
 @media(max-width:900px){.ct-kevin-host{gap:35px;padding:75px 7vw}.ct-kevin-image-wrap{min-height:280px}.ct-kevin-image-wrap img{height:250px}}
 @media(max-width:620px){.ct-kevin-host{grid-template-columns:1fr;gap:28px;padding:65px 22px}.ct-kevin-image-wrap{min-height:270px;max-width:390px;width:100%;margin:auto}.ct-kevin-image-wrap img{height:245px}.ct-kevin-copy h2{font-size:48px}.ct-kevin-copy>p{font-size:11px}.ct-kevin-copy blockquote{font-size:12px}}
+
+/* Subtle motion gives the interface energy without distracting from reading */
+@keyframes ct-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes ct-orbit-turn{from{transform:rotate(-19deg)}to{transform:rotate(341deg)}}
+.ct-note-top{animation:ct-float 6s ease-in-out infinite}
+.ct-note-bottom{animation:ct-float 7s ease-in-out infinite reverse}
+.ct-live-card{animation:ct-float 8s ease-in-out infinite}
+.ct-orbit-one{animation:ct-orbit-turn 42s linear infinite}
+.ct-kevin-image-wrap .ct-kevin-stamp{animation:ct-float 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ct-note-top,.ct-note-bottom,.ct-live-card,.ct-orbit-one,.ct-kevin-image-wrap .ct-kevin-stamp{animation:none}}
