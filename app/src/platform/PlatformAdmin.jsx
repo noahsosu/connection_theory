@@ -197,6 +197,7 @@ export default function PlatformAdmin() {
 
   const stats = overview?.stats || {}
   const customers = overview?.users || []
+  const experiences = overview?.experiences || []
   const selectedAccount = customers.find((customer) => customer.id === selectedAccountId)
   const accountExperiences = experiences.filter((item) => item.ownerId === selectedAccountId && item.status === 'published')
   const filteredCustomers = customers.filter((customer) => `${customer.fullName || ''} ${customer.email || ''}`.toLowerCase().includes(accountSearch.toLowerCase()))
@@ -205,7 +206,6 @@ export default function PlatformAdmin() {
     try { await navigator.clipboard.writeText(experienceUrl(token)); setNotice('Experience link copied.') }
     catch { setError('Could not copy the link. Open the experience link and copy it from the address bar.') }
   }
-  const experiences = overview?.experiences || []
   const suggestions = overview?.questionSuggestions || []
   const reports = overview?.reports || []
 
