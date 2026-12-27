@@ -35,8 +35,6 @@
 .result-score-disclaimer{max-width:720px;margin:10px 0 22px;color:var(--p-muted);font-size:10px;line-height:1.7}
 
 /* Clearer results hierarchy; comparison values and scoring remain unchanged */
-.creator-answer-section{border-color:var(--color-border);border-radius:10px;box-shadow:0 5px 20px rgba(66,42,49,.025)}
-.creator-answer-row select{border-radius:6px;outline-color:var(--color-burgundy)}
 .results-page-shell{background:var(--color-cream)}
 .results-page-topbar{background:rgba(255,253,250,.92);border-color:var(--color-border)}
 .results-page-content{max-width:1080px;padding-top:52px}
