@@ -33,6 +33,12 @@ const STATEMENTS = [
   { id: 'solo-02', mode: 'individual', expression: 'laughing', line: 'Two people, one case file, and me trying not to say “I told you so”.' },
   { id: 'outlier-01', mode: 'group', outlier: true, expression: 'shocked', line: 'We have a standout result. I am not pointing fingers. I am simply holding this magnifying glass in that direction.' },
   { id: 'outlier-02', mode: 'group', outlier: true, expression: 'smirking', line: 'One result has entered the room wearing a very confident coat. Noted.' },
+  { id: 'title-friends', titleIncludes: ['friend', 'bestie', 'buddy'], expression: 'smirking', line: 'Friendship file opened. I shall be keeping an eye on the group chat.' },
+  { id: 'title-family', titleIncludes: ['family', 'cousin', 'sibling'], expression: 'suspicious', line: 'A family investigation. I have prepared extra pages for the unexpected plot twists.' },
+  { id: 'title-team', titleIncludes: ['team', 'colleague', 'work'], expression: 'standard', line: 'A professional connection. I will keep my detective notes strictly off the office record.' },
+  { id: 'title-school', titleIncludes: ['school', 'class', 'campus'], expression: 'laughing', line: 'School connections. I have seen fewer twists in an entire term of case files.' },
+  { id: 'title-romance', titleIncludes: ['date', 'crush', 'romance', 'couple'], expression: 'smirking', line: 'I see the title. I shall investigate the evidence and leave the blushing to you.' },
+  { id: 'title-besties', titleIncludes: ['best friend', 'besties'], expression: 'celebrating', line: 'Best-friend case file. I expect loyalty, inside jokes, and very questionable screenshots.' },
 ]
 
 const DEFAULT_BACKGROUNDS = [
@@ -62,12 +68,14 @@ function isEligible(statement, context) {
   if (statement.minSpread !== undefined && context.scoreSpread < statement.minSpread) return false
   if (statement.maxSpread !== undefined && context.scoreSpread > statement.maxSpread) return false
   if (statement.outlier && !context.hasOutlier) return false
+  if (statement.titleIncludes && !statement.titleIncludes.some((keyword) => context.title.toLowerCase().includes(keyword))) return false
   return true
 }
 
 export function selectKevinMoment(context = {}) {
   const normalized = {
     mode: context.mode === 'group' ? 'group' : 'individual',
+    title: String(context.title || ''),
     score: Number.isFinite(context.score) ? Math.max(0, Math.min(100, Math.round(context.score))) : null,
     participantCount: Math.max(1, Number(context.participantCount) || 1),
     scoreSpread: Math.max(0, Number(context.scoreSpread) || 0),
@@ -78,15 +86,15 @@ export function selectKevinMoment(context = {}) {
     statement.minParticipants !== undefined || statement.maxParticipants !== undefined ||
     statement.minSpread !== undefined || statement.maxSpread !== undefined || statement.outlier
   )
+  const titleSpecific = eligible.filter((statement) => statement.titleIncludes)
   const scoreSpecific = eligible.filter((statement) => statement.min !== undefined || statement.max !== undefined)
-  const pool = scenarioSpecific.length
-    ? scenarioSpecific
-    : scoreSpecific.length
-      ? scoreSpecific
-      : eligible.length
-        ? eligible
-        : STATEMENTS.filter((statement) => statement.missing)
-  const seed = [context.experienceId, context.responseId, context.cardType, normalized.mode, normalized.score].join('|')
+  const contextualPool = [...scenarioSpecific, ...titleSpecific, ...scoreSpecific]
+  const pool = contextualPool.length
+    ? [...new Map(contextualPool.map((statement) => [statement.id, statement])).values()]
+    : eligible.length
+      ? eligible
+      : STATEMENTS.filter((statement) => statement.missing)
+  const seed = [context.experienceId, context.responseId, context.cardType, normalized.mode, normalized.score, normalized.title].join('|')
   const selected = pool[stableHash(seed) % pool.length]
   const expression = KEVIN_EXPRESSIONS[selected.expression] ? selected.expression : DEFAULT_EXPRESSION
   return {
