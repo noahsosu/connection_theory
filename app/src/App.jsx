@@ -3,9 +3,7 @@ import { compareAnswers } from './lib/scoring'
 import { DEMO_PARTICIPANT_ANSWERS } from './data/demoParticipantAnswers'
 import { saveFinalResponse, saveSubmission } from './lib/submissions'
 import WelcomeScene from './scenes/WelcomeScene'
-import IntroScene from './scenes/IntroScene'
 import CharacterIntroScene from './scenes/CharacterIntroScene'
-import PhotoReactionScene from './scenes/PhotoReactionScene'
 import QuestionnaireScene from './scenes/QuestionnaireScene'
 import ResultsPlaceholderScene from './scenes/ResultsPlaceholderScene'
 import FinalMessageScene from './scenes/FinalMessageScene'
@@ -25,13 +23,10 @@ function App() {
   const { state, dispatch } = useExperienceState()
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
-  // The public platform and the standalone demonstration use separate hostnames.
   const hostname = window.location.hostname.toLowerCase()
   const isPublicPlatformHost = ['connection3.vercel.app', 'connectiontheory.vercel.app'].includes(hostname) || hostname.startsWith('connection-theory-')
   if (isPublicPlatformHost && path === '/') return <PlatformApp route="/platform" />
 
-  // The platform-owner dashboard is available only at /admin.
-  // Keep the original demonstration dashboard available at /demo-admin.
   if (path === '/admin') return <PlatformAdmin />
   if (path === '/demo-admin') return <AdminDashboard />
   const recipientMatch = path.match(/^\/(?:experience|e)\/([^/]+)$/)
@@ -81,9 +76,7 @@ function App() {
 
   switch (state.scene) {
     case SCENES.WELCOME: return <WelcomeScene onAdvance={handleAdvance} onExit={handleExit} />
-    case SCENES.INTRO: return <IntroScene onAdvance={handleAdvance} onExit={handleExit} />
     case SCENES.CHARACTERS: return <CharacterIntroScene onAdvance={handleAdvance} onExit={handleExit} />
-    case SCENES.PHOTO_REACTION: return <PhotoReactionScene onAdvance={handleAdvance} onExit={handleExit} />
     case SCENES.QUESTIONNAIRE:
       return <QuestionnaireScene answers={state.answers} currentQuestionIndex={state.currentQuestionIndex} onAnswer={handleAnswer} onSkip={handleSkip} onBack={handleBack} onComplete={handleComplete} onExit={handleExit} />
     case SCENES.RESULTS:
