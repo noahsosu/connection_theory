@@ -79,3 +79,9 @@
 .platform-admin-response-details li{padding-left:3px;line-height:1.5}
 .platform-admin-response-details li strong,.platform-admin-response-details li span{display:block}
 .platform-admin-response-details li span{margin-top:3px;color:var(--p-muted)}
+
+.platform-admin-sidebar nav button.is-active{background:var(--color-burgundy-soft);color:var(--color-burgundy)}
+.platform-admin-sidebar nav button:focus-visible,.platform-admin-refresh:focus-visible,.platform-admin-table-wrap button:focus-visible,.platform-admin-review-list button:focus-visible{outline:2px solid var(--color-gold);outline-offset:2px}
+.platform-admin-table-wrap td button.is-danger,.platform-admin-review-list button.is-danger,.platform-admin-question-list button.is-danger{border-color:#e5c4c6;background:#fff5f4;color:var(--color-danger)}
+.platform-admin-table-wrap td button.is-primary,.platform-admin-review-list button.is-primary{border-color:var(--color-burgundy);background:var(--color-burgundy);color:#fff}
+.platform-admin-settings input[type=checkbox]{accent-color:var(--color-burgundy)}
