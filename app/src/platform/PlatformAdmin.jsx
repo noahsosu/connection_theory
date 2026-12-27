@@ -19,7 +19,7 @@ import './platformAdmin.css'
 
 const ADMIN_TABS = [
   ['overview', 'Overview'],
-  ['users', 'Customers'],
+  ['users', 'Accounts'],
   ['experiences', 'Experiences'],
   ['responses', 'Responses'],
   ['questions', 'Question review'],
@@ -70,6 +70,8 @@ export default function PlatformAdmin() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [activeTab, setActiveTab] = useState('overview')
+  const [selectedAccountId, setSelectedAccountId] = useState('')
+  const [accountSearch, setAccountSearch] = useState('')
   const [busyAction, setBusyAction] = useState('')
   const [questionForm, setQuestionForm] = useState({ id: '', prompt: '', category: 'communication', options: ['', '', '', ''], optionIds: [] })
   const [showQuestionForm, setShowQuestionForm] = useState(false)
@@ -196,6 +198,14 @@ export default function PlatformAdmin() {
   const stats = overview?.stats || {}
   const customers = overview?.users || []
   const experiences = overview?.experiences || []
+  const selectedAccount = customers.find((customer) => customer.id === selectedAccountId)
+  const accountExperiences = experiences.filter((item) => item.ownerId === selectedAccountId && item.status === 'published')
+  const filteredCustomers = customers.filter((customer) => `${customer.fullName || ''} ${customer.email || ''}`.toLowerCase().includes(accountSearch.toLowerCase()))
+  const experienceUrl = (token) => `${window.location.origin}/experience/${encodeURIComponent(token)}`
+  async function copyExperienceUrl(token) {
+    try { await navigator.clipboard.writeText(experienceUrl(token)); setNotice('Experience link copied.') }
+    catch { setError('Could not copy the link. Open the experience link and copy it from the address bar.') }
+  }
   const suggestions = overview?.questionSuggestions || []
   const reports = overview?.reports || []
 
@@ -229,14 +239,53 @@ export default function PlatformAdmin() {
           )}
 
           {activeTab === 'users' && overview && (
-            <div className="platform-admin-table-wrap"><table><thead><tr><th>Customer</th><th>Joined</th><th>Experiences</th><th>Status</th><th>Action</th></tr></thead><tbody>
-              {customers.map((customer) => <tr key={customer.id}><td><strong>{customer.fullName || 'Unnamed customer'}</strong><small>{customer.email}</small></td><td>{formatDate(customer.createdAt)}</td><td>{customer.experienceCount ?? 0}</td><td>{customer.suspended ? 'Suspended' : 'Active'}</td><td><button className={!customer.suspended ? 'is-danger' : 'is-secondary'} disabled={busyAction === customer.id} onClick={() => runAdminAction(customer.id, (token) => setCustomerAccountStatus(customer.id, !customer.suspended, token))}>{customer.suspended ? 'Restore' : 'Suspend'}</button></td></tr>)}
-            </tbody></table>{customers.length === 0 && <EmptyTable>No customer accounts found.</EmptyTable>}</div>
+            <section className="platform-admin-accounts">
+              {selectedAccount ? (
+                <>
+                  <div className="platform-admin-account-detail-heading">
+                    <button className="platform-admin-back" onClick={() => setSelectedAccountId('')}>← All accounts</button>
+                    <span className="platform-kicker">ACCOUNT PROFILE</span>
+                    <h2>{selectedAccount.fullName || 'Unnamed account'}</h2>
+                    <p>{selectedAccount.email}</p>
+                  </div>
+                  <div className="platform-admin-account-metrics">
+                    <article><strong>{selectedAccount.publishedExperienceCount ?? accountExperiences.length}</strong><span>Published experiences</span></article>
+                    <article><strong>{selectedAccount.experienceCount ?? 0}</strong><span>Total experiences</span></article>
+                    <article><strong>{selectedAccount.suspended ? 'Suspended' : 'Active'}</strong><span>Account status</span></article>
+                    <article><strong>{formatDate(selectedAccount.createdAt)}</strong><span>Joined</span></article>
+                  </div>
+                  <div className="platform-admin-section-heading"><div><span className="platform-kicker">PUBLISHED UNDER THIS ACCOUNT</span><h3>Experience links</h3></div><span>{accountExperiences.length} published</span></div>
+                  <div className="platform-admin-experience-links">
+                    {accountExperiences.map((item) => (
+                      <article key={item.id}>
+                        <div className="platform-admin-experience-link-copy"><span className="platform-kicker">LIVE EXPERIENCE</span><h4>{item.title || 'Untitled experience'}</h4><small>Published {formatDate(item.publishedAt || item.createdAt)} · {item.responseCount ?? 0} responses</small><a href={experienceUrl(item.publicToken)} target="_blank" rel="noreferrer">{experienceUrl(item.publicToken)}</a></div>
+                        <div className="platform-admin-link-actions"><button onClick={() => copyExperienceUrl(item.publicToken)}>Copy link</button><a href={experienceUrl(item.publicToken)} target="_blank" rel="noreferrer">Open experience ↗</a></div>
+                      </article>
+                    ))}
+                    {accountExperiences.length === 0 && <EmptyTable>This account has no published experiences yet.</EmptyTable>}
+                  </div>
+                  <div className="platform-admin-account-footer">
+                    <span>Account created {formatDate(selectedAccount.createdAt)}</span>
+                    <button className={!selectedAccount.suspended ? 'is-danger' : 'is-secondary'} disabled={busyAction === selectedAccount.id} onClick={() => runAdminAction(selectedAccount.id, (token) => setCustomerAccountStatus(selectedAccount.id, !selectedAccount.suspended, token))}>{selectedAccount.suspended ? 'Restore account' : 'Suspend account'}</button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="platform-admin-accounts-toolbar">
+                    <div><span className="platform-kicker">CUSTOMER DIRECTORY</span><h2>All accounts</h2><p>Open an account to inspect its published experiences and shareable links.</p></div>
+                    <label className="platform-admin-account-search"><span>Search accounts</span><input value={accountSearch} onChange={(event) => setAccountSearch(event.target.value)} placeholder="Name or email address" /></label>
+                  </div>
+                  <div className="platform-admin-table-wrap"><table><thead><tr><th>Account</th><th>Joined</th><th>Published</th><th>Total experiences</th><th>Status</th><th>Manage</th></tr></thead><tbody>
+                    {filteredCustomers.map((customer) => <tr key={customer.id}><td><strong>{customer.fullName || 'Unnamed account'}</strong><small>{customer.email}</small></td><td>{formatDate(customer.createdAt)}</td><td><strong>{customer.publishedExperienceCount ?? 0}</strong></td><td>{customer.experienceCount ?? 0}</td><td><span className={customer.suspended ? 'platform-admin-status is-suspended' : 'platform-admin-status'}>{customer.suspended ? 'Suspended' : 'Active'}</span></td><td><button className="is-primary" onClick={() => setSelectedAccountId(customer.id)}>View account</button></td></tr>)}
+                  </tbody></table>{filteredCustomers.length === 0 && <EmptyTable>No matching accounts found.</EmptyTable>}</div>
+                </>
+              )}
+            </section>
           )}
 
           {activeTab === 'experiences' && overview && (
-            <div className="platform-admin-table-wrap"><table><thead><tr><th>Experience</th><th>Owner</th><th>Created</th><th>Status</th><th>Responses</th><th>Action</th></tr></thead><tbody>
-              {experiences.map((item) => <tr key={item.id}><td><strong>{item.title}</strong></td><td>{item.ownerEmail}</td><td>{formatDate(item.createdAt)}</td><td>{item.status}</td><td>{item.responseCount ?? 0}</td><td>{item.status !== 'archived' && <button className="is-danger" disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => archivePlatformExperience(item.id, token))}>Archive</button>}</td></tr>)}
+            <div className="platform-admin-table-wrap"><table><thead><tr><th>Experience</th><th>Owner</th><th>Created</th><th>Status</th><th>Responses</th><th>Public link</th><th>Action</th></tr></thead><tbody>
+              {experiences.map((item) => <tr key={item.id}><td><strong>{item.title}</strong></td><td>{item.ownerEmail}</td><td>{formatDate(item.createdAt)}</td><td>{item.status}</td><td>{item.responseCount ?? 0}</td><td>{item.status === 'published' && item.publicToken ? <div className="platform-admin-inline-link"><a href={experienceUrl(item.publicToken)} target="_blank" rel="noreferrer">Open ↗</a><button onClick={() => copyExperienceUrl(item.publicToken)}>Copy</button></div> : '—'}</td><td>{item.status !== 'archived' && <button className="is-danger" disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => archivePlatformExperience(item.id, token))}>Archive</button>}</td></tr>)}
             </tbody></table>{experiences.length === 0 && <EmptyTable>No experiences found.</EmptyTable>}</div>
           )}
 
