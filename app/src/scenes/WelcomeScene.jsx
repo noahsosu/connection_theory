@@ -14,11 +14,10 @@ export default function WelcomeScene({ onAdvance, onExit, config = DEMO_CONFIG }
         <p className="results-eyebrow">YOUR HOST · CHIEF INVESTIGATOR</p>
         <h1 className="scene__title">{config.productName}</h1>
         <p className="scene__text">{config.copy.welcome}</p>
-        <p className="scene__text">House rule: answer honestly, skip anything you do not want to answer, and remember that Kevin is in charge of the microphone, not your life.</p>
       </div>
       <div className="scene__actions">
         <button type="button" className="primary-button" onClick={onAdvance}>
-          Kevin, take the stage
+          Enter the case room
         </button>
       </div>
     </div>
