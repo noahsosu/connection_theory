@@ -269,15 +269,26 @@ export async function downloadMomentCard(card, selectedParticipantIds = null) {
   return blob
 }
 
-export async function shareMomentCard(card, selectedParticipantIds = null) {
-  const canvas = await renderMomentCard(card, selectedParticipantIds)
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
-  if (!blob) throw new Error('The card image could not be created.')
-  const file = new File([blob], `connection-theory-${card.id}.png`, { type: 'image/png' })
+export async function shareMomentCard(card, selectedParticipantIds = null, preparedFile = null) {
+  let file = preparedFile
+  if (!file) {
+    const canvas = await renderMomentCard(card, selectedParticipantIds)
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+    if (!blob) throw new Error('The card image could not be created.')
+    file = new File([blob], `connection-theory-${card.id}.png`, { type: 'image/png' })
+  }
   if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-    await navigator.share({ files: [file], title: 'Connection Theory', text: 'Some connections are worth investigating.' })
+    const sharePromise = navigator.share({ files: [file], title: 'Connection Theory', text: 'Some connections are worth investigating.' })
+    await sharePromise
     return 'shared'
   }
-  await downloadMomentCard(card, selectedParticipantIds)
+  const url = URL.createObjectURL(file)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = file.name
+  document.body.appendChild(anchor)
+  anchor.click()
+  anchor.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000)
   return 'downloaded'
 }
