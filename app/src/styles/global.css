@@ -31,8 +31,12 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-rose-deep);
   outline-offset: 2px;
+}
+
+:where(.platform-shell, .builder-shell, .dashboard-shell, .account-shell, .results-page-shell, .platform-admin-shell) :focus-visible {
+  outline-color: var(--color-gold);
 }
 
 /* Respect prefers-reduced-motion everywhere, per spec. Framer Motion
