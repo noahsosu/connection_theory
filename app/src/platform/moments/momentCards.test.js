@@ -13,7 +13,7 @@ const experience = {
 describe('buildMomentCards', () => {
   it('creates multiple share cards for every individual response', () => {
     const cards = buildMomentCards(experience, [{ id: 'r1', recipientName: 'Sam', answers: { q1: 'a', q2: 'b' } }])
-    expect(cards.length).toBeGreaterThanOrEqual(4)
+    expect(cards.length).toBeGreaterThanOrEqual(10)
     expect(cards.some((card) => card.type === 'individual-spotlight')).toBe(true)
     expect(cards.every((card) => card.kevin.image)).toBe(true)
   })
