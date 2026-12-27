@@ -227,13 +227,13 @@ export default function PlatformAdmin() {
 
           {activeTab === 'users' && overview && (
             <div className="platform-admin-table-wrap"><table><thead><tr><th>Customer</th><th>Joined</th><th>Experiences</th><th>Status</th><th>Action</th></tr></thead><tbody>
-              {customers.map((customer) => <tr key={customer.id}><td><strong>{customer.fullName || 'Unnamed customer'}</strong><small>{customer.email}</small></td><td>{formatDate(customer.createdAt)}</td><td>{customer.experienceCount ?? 0}</td><td>{customer.suspended ? 'Suspended' : 'Active'}</td><td><button disabled={busyAction === customer.id} onClick={() => runAdminAction(customer.id, (token) => setCustomerAccountStatus(customer.id, !customer.suspended, token))}>{customer.suspended ? 'Restore' : 'Suspend'}</button></td></tr>)}
+              {customers.map((customer) => <tr key={customer.id}><td><strong>{customer.fullName || 'Unnamed customer'}</strong><small>{customer.email}</small></td><td>{formatDate(customer.createdAt)}</td><td>{customer.experienceCount ?? 0}</td><td>{customer.suspended ? 'Suspended' : 'Active'}</td><td><button className={!customer.suspended ? 'is-danger' : 'is-secondary'} disabled={busyAction === customer.id} onClick={() => runAdminAction(customer.id, (token) => setCustomerAccountStatus(customer.id, !customer.suspended, token))}>{customer.suspended ? 'Restore' : 'Suspend'}</button></td></tr>)}
             </tbody></table>{customers.length === 0 && <EmptyTable>No customer accounts found.</EmptyTable>}</div>
           )}
 
           {activeTab === 'experiences' && overview && (
             <div className="platform-admin-table-wrap"><table><thead><tr><th>Experience</th><th>Owner</th><th>Created</th><th>Status</th><th>Responses</th><th>Action</th></tr></thead><tbody>
-              {experiences.map((item) => <tr key={item.id}><td><strong>{item.title}</strong></td><td>{item.ownerEmail}</td><td>{formatDate(item.createdAt)}</td><td>{item.status}</td><td>{item.responseCount ?? 0}</td><td>{item.status !== 'archived' && <button disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => archivePlatformExperience(item.id, token))}>Archive</button>}</td></tr>)}
+              {experiences.map((item) => <tr key={item.id}><td><strong>{item.title}</strong></td><td>{item.ownerEmail}</td><td>{formatDate(item.createdAt)}</td><td>{item.status}</td><td>{item.responseCount ?? 0}</td><td>{item.status !== 'archived' && <button className="is-danger" disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => archivePlatformExperience(item.id, token))}>Archive</button>}</td></tr>)}
             </tbody></table>{experiences.length === 0 && <EmptyTable>No experiences found.</EmptyTable>}</div>
           )}
 
@@ -269,7 +269,7 @@ export default function PlatformAdmin() {
 
           {activeTab === 'questions' && overview && (
             <div className="platform-admin-review-list">
-              {suggestions.map((item) => <article key={item.id}><div><span className="platform-kicker">QUESTION SUGGESTION · {item.status}</span><h2>{item.prompt}</h2><p>Submitted by {item.ownerEmail || 'a customer'} · {formatDate(item.createdAt)}</p><ul>{(item.options || []).map((option) => <li key={option.id || option}>{option.text || option}</li>)}</ul></div>{item.status === 'pending' && <div><button disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => reviewQuestionSuggestion(item.id, 'approved', token))}>Approve</button><button className="is-danger" disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => reviewQuestionSuggestion(item.id, 'rejected', token))}>Reject</button></div>}</article>)}
+              {suggestions.map((item) => <article key={item.id}><div><span className="platform-kicker">QUESTION SUGGESTION · {item.status}</span><h2>{item.prompt}</h2><p>Submitted by {item.ownerEmail || 'a customer'} · {formatDate(item.createdAt)}</p><ul>{(item.options || []).map((option) => <li key={option.id || option}>{option.text || option}</li>)}</ul></div>{item.status === 'pending' && <div><button className="is-primary" disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => reviewQuestionSuggestion(item.id, 'approved', token))}>Approve</button><button className="is-danger" disabled={busyAction === item.id} onClick={() => runAdminAction(item.id, (token) => reviewQuestionSuggestion(item.id, 'rejected', token))}>Reject</button></div>}</article>)}
               {suggestions.length === 0 && <EmptyTable>No question suggestions to review.</EmptyTable>}
             </div>
           )}
