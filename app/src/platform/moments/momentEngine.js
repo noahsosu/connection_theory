@@ -57,6 +57,12 @@ function stableHash(value) {
   return hash >>> 0
 }
 
+function titleContainsPhrase(title, phrase) {
+  const words = String(title || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+  const phraseWords = String(phrase).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+  return words.some((_, index) => phraseWords.every((word, offset) => words[index + offset] === word))
+}
+
 function isEligible(statement, context) {
   if (statement.missing) return context.score === null || context.score === undefined
   if (context.score === null || context.score === undefined) return false
@@ -68,7 +74,7 @@ function isEligible(statement, context) {
   if (statement.minSpread !== undefined && context.scoreSpread < statement.minSpread) return false
   if (statement.maxSpread !== undefined && context.scoreSpread > statement.maxSpread) return false
   if (statement.outlier && !context.hasOutlier) return false
-  if (statement.titleIncludes && !statement.titleIncludes.some((keyword) => context.title.toLowerCase().includes(keyword))) return false
+  if (statement.titleIncludes && !statement.titleIncludes.some((keyword) => titleContainsPhrase(context.title, keyword))) return false
   return true
 }
 
