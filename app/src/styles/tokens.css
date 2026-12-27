@@ -7,21 +7,26 @@
 
 :root {
   /* ---- Color: cream / blush / rose / dark contrast ---- */
-  --color-cream: #fbf4ec;
-  --color-cream-soft: #f7ece1;
+  --color-cream: #faf5ef;
+  --color-cream-soft: #f5ebe5;
   --color-surface: #ffffff;
   --color-surface-alt: #fff9f4;
 
-  --color-blush: #f4c6d1;
-  --color-blush-soft: #fadce4;
+  --color-blush: #f1cbd2;
+  --color-blush-soft: #f7e3e5;
 
-  --color-rose: #d46a80;
-  --color-rose-deep: #b2495f;
-  --color-rose-dark: #8a2e43;
+  --color-rose: #c97889;
+  --color-rose-deep: #994b60;
+  --color-rose-dark: #713447;
 
-  --color-ink: #2b2130;
-  --color-ink-soft: #5c4b5e;
-  --color-border: rgba(43, 33, 48, 0.08);
+  --color-ink: #30232d;
+  --color-ink-soft: #66535f;
+  --color-border: rgba(48, 35, 45, 0.11);
+  --color-burgundy: #633044;
+  --color-burgundy-soft: #eee1e5;
+  --color-gold: #b18a52;
+  --color-gold-soft: #e8d8bd;
+  --color-danger: #a33d46;
 
   --color-success: #6e9b6b;
   --color-warning: #d9a441;
@@ -70,3 +75,5 @@
   /* ---- Layout ---- */
   --max-width-content: 480px;
 }
+
+:root[data-palette="classic"]{--color-cream:#fbf4ec;--color-cream-soft:#f7ece1;--color-blush:#f4c6d1;--color-blush-soft:#fadce4;--color-rose:#d46a80;--color-rose-deep:#b2495f;--color-rose-dark:#8a2e43;--color-ink:#2b2130;--color-ink-soft:#5c4b5e;--color-border:rgba(43,33,48,.08)}
