@@ -51,6 +51,7 @@ function buildCard({ id, type, title, subtitle, score, displayValue, person, peo
     kevin, theme, experienceTitle: experience.title || 'Connection Theory experience',
     creatorName: experience.creatorName || 'The creator',
     participantCount,
+    allPeople: people || [],
     creatorImage: experience.images?.creator || null,
     recipientImage: experience.images?.recipient || null,
   }
@@ -159,11 +160,18 @@ export function buildMomentCards(experience, responses = []) {
     score: overall, people, experience, responseId: 'group-overall',
     mode, participantCount, spread, outlier,
   }))
-  cards.push(buildCard({
-    id: 'group-roster', type: 'group-roster',
-    title: 'The complete case file', subtitle: 'Every participant. Every score.',
-    score: overall, people, experience, responseId: 'group-roster',
-    mode, participantCount, spread, outlier,
+  const rosterPages = []
+  for (let index = 0; index < people.length; index += 6) {
+    rosterPages.push(people.slice(index, index + 6))
+  }
+  rosterPages.forEach((page, index) => cards.push({
+    ...buildCard({
+      id: `group-roster-${index + 1}`, type: 'group-roster',
+      title: 'The complete case file', subtitle: `Participant scores · page ${index + 1} of ${rosterPages.length}`,
+      score: overall, people: page, experience, responseId: `group-roster-${index + 1}`,
+      mode, participantCount, spread, outlier,
+    }),
+    allPeople: people,
   }))
   cards.push(buildCard({
     id: 'group-verdict', type: 'group-verdict',
