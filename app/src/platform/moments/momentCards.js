@@ -72,7 +72,7 @@ export function buildMomentCards(experience, responses = []) {
   const cards = []
 
   if (mode === 'individual') {
-    scored.forEach(({ response, comparison }, index) => {
+    scored.forEach(({ response, comparison }) => {
       const score = clampScore(comparison.rawScore)
       const person = { name: response.recipientName || 'Your connection', image: response.recipientImage || null }
       const categoryScores = Object.values(comparison.categoryScores || {}).map((category) => ({ label: category.label, score: category.score }))
