@@ -74,7 +74,18 @@ export function selectKevinMoment(context = {}) {
     hasOutlier: Boolean(context.hasOutlier),
   }
   const eligible = STATEMENTS.filter((statement) => isEligible(statement, normalized))
-  const pool = eligible.length ? eligible : STATEMENTS.filter((statement) => statement.missing)
+  const scenarioSpecific = eligible.filter((statement) =>
+    statement.minParticipants !== undefined || statement.maxParticipants !== undefined ||
+    statement.minSpread !== undefined || statement.maxSpread !== undefined || statement.outlier
+  )
+  const scoreSpecific = eligible.filter((statement) => statement.min !== undefined || statement.max !== undefined)
+  const pool = scenarioSpecific.length
+    ? scenarioSpecific
+    : scoreSpecific.length
+      ? scoreSpecific
+      : eligible.length
+        ? eligible
+        : STATEMENTS.filter((statement) => statement.missing)
   const seed = [context.experienceId, context.responseId, context.cardType, normalized.mode, normalized.score].join('|')
   const selected = pool[stableHash(seed) % pool.length]
   const expression = KEVIN_EXPRESSIONS[selected.expression] ? selected.expression : DEFAULT_EXPRESSION
