@@ -444,7 +444,7 @@ function PlatformApp({ route }) {
 
         <section className="ct-hero">
           <div className="ct-hero-copy">
-            <span className="ct-eyebrow">THE CONNECTION EXPERIMENT</span>
+            
             <h1>How well do<br/>you <em>really</em> know<br/>each other?</h1>
             <p className="ct-hero-lede">Every connection has a story. The inside jokes, the little details, the things you get right and the surprises you never saw coming. Connection Theory turns all of it into an experience worth sharing.</p>
             <div className="ct-hero-actions"><a className="platform-button" href="/register">Create your experience <span>↗</span></a><a className="platform-button ct-how-button" href="#how-it-works">See how it works <span>↓</span></a></div>
