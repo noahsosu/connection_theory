@@ -262,6 +262,11 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   ctx.textAlign = 'right'
   ctx.fillText('CONNECTIONTHEORY', 1004, 1840)
   ctx.textAlign = 'left'
+  ctx.fillStyle = foreground
+  ctx.font = '700 21px Arial, sans-serif'
+  ctx.textAlign = 'center'
+  ctx.fillText('CREATE YOUR OWN CASE  ·  CONNECTIONTHEORY.VERCEL.APP', WIDTH / 2, 1890)
+  ctx.textAlign = 'left'
 
   return canvas
 }
