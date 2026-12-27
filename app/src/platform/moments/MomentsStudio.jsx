@@ -7,7 +7,7 @@ import './momentsStudio.css'
 export default function MomentsStudio({ experience, responses, onClose }) {
   const cards = useMemo(() => buildMomentCards(experience, responses), [experience, responses])
   const [activeId, setActiveId] = useState(cards[0]?.id || '')
-  const [selectedIds, setSelectedIds] = useState(() => (cards.find((card) => card.type === 'group-roster')?.people || []).map((person) => person.id))
+  const [selectedIds, setSelectedIds] = useState(() => (cards.find((card) => card.type === 'group-roster')?.allPeople || []).map((person) => person.id))
   const [previewUrl, setPreviewUrl] = useState('')
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
