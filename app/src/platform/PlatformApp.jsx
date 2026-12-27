@@ -435,20 +435,59 @@ function PlatformApp({ route }) {
   if (route === '/platform') {
     return (
       <main className="platform-shell platform-marketing">
-        <nav className="platform-nav"><a className="platform-brand" href="/platform"><ConnectionMark /> Connection Theory</a><div><a href="/login">Log in</a><a className="platform-button platform-button--small" href="/register">Create account</a></div></nav>
+        <nav className="platform-nav ct-site-nav">
+          <a className="platform-brand" href="/platform"><ConnectionMark /> <span>Connection Theory</span></a>
+          <div className="ct-site-nav-links"><a href="#how-it-works">How it works</a><a href="#who-its-for">Who it's for</a><a href="/login">Log in</a><a className="platform-button platform-button--small" href="/register">Start investigating <span>↗</span></a></div>
+        </nav>
         {publicSettings?.platformNotice && <div className="platform-site-notice" role="status">{publicSettings.platformNotice}</div>}
         {publicSettings?.maintenanceMode && !publicSettings?.platformNotice && <div className="platform-site-notice" role="status">Some platform features are temporarily paused for maintenance.</div>}
-        <section className="platform-hero">
-          <span className="platform-kicker">A little more personal</span>
-          <h1>Make a moment<br /><em>worth remembering.</em></h1>
-          <p>Create a thoughtful, playful experience for someone you want to know better. Personalise the questions, make it yours, then share one simple link.</p>
-          <div className="platform-hero-actions"><a className="platform-button" href="/register">Create your experience <span>→</span></a><a className="platform-text-link" href="/dashboard">Explore the dashboard</a></div>
-          <div className="platform-preview"><div className="preview-top"><span>YOUR LITTLE EXPERIENCE</span><span>01 / 12</span></div><div className="preview-card"><span className="preview-heart">♡</span><h2>Let's get to know<br />each other.</h2><p>A few questions, a little curiosity, and no pressure.</p><div className="preview-options"><span>Talk it through</span><span>Take a little time</span><span>Keep it light</span></div></div></div>
+
+        <section className="ct-hero">
+          <div className="ct-hero-copy">
+            <span className="ct-eyebrow"><i /> THE CONNECTION EXPERIMENT</span>
+            <h1>How well do<br/>you <em>really</em> know<br/>each other?</h1>
+            <p className="ct-hero-lede">Every connection has a story. The inside jokes, the little details, the things you get right and the surprises you never saw coming. Connection Theory turns all of it into an experience worth sharing.</p>
+            <div className="ct-hero-actions"><a className="platform-button" href="/register">Create your experience <span>↗</span></a><a className="ct-secondary-link" href="#how-it-works">See how it works <span>↓</span></a></div>
+            <div className="ct-hero-proof"><span><b>01</b> Create your questions</span><span><b>02</b> Share one private link</span><span><b>03</b> Discover the results</span></div>
+          </div>
+          <div className="ct-hero-stage" aria-label="Illustration of a Connection Theory experience">
+            <div className="ct-orbit ct-orbit-one"></div><div className="ct-orbit ct-orbit-two"></div>
+            <div className="ct-floating-note ct-note-top"><span>THE BIG QUESTION</span><strong>Do you know<br/>what matters to me?</strong><small>01 / 12 QUESTIONS</small></div>
+            <div className="ct-live-card">
+              <div className="ct-live-card-top"><span><i/> CONNECTION FILE 001</span><span>LIVE</span></div>
+              <div className="ct-avatars"><span className="ct-avatar ct-avatar-a">N</span><span className="ct-link-symbol">↔</span><span className="ct-avatar ct-avatar-b">Y</span></div>
+              <span className="ct-card-kicker">TWO PERSPECTIVES. ONE STORY.</span>
+              <h2>Let's see how<br/>in sync we are.</h2>
+              <p>Answer a few questions. Compare what you know. Find out what you didn't.</p>
+              <div className="ct-progress"><span></span></div><div className="ct-card-foot"><span>YOUR EXPERIENCE</span><strong>01 — 12</strong></div>
+            </div>
+            <div className="ct-floating-note ct-note-bottom"><span>THE DISCOVERY</span><strong>Closer than you think.</strong><small>YOUR RESULTS ARE IN</small></div>
+            <div className="ct-stage-stamp">SOME CONNECTIONS<br/>ARE WORTH INVESTIGATING.</div>
+          </div>
         </section>
-        <section className="platform-benefits"><div><span>01</span><h3>Make it yours</h3><p>Names, images, colours and a message that sounds like you.</p></div><div><span>02</span><h3>Choose the questions</h3><p>Start with 12, add from the library, or write your own.</p></div><div><span>03</span><h3>Share a private link</h3><p>The other person can take part without creating an account.</p></div></section>
-        <footer className="platform-footer">Some connections are worth investigating.</footer>
-      </main>
-    )
+
+        <section className="ct-manifesto">
+          <div className="ct-manifesto-label"><span className="ct-eyebrow">A DIFFERENT KIND OF CONNECTION</span><span className="ct-manifesto-index">01 / THE IDEA</span></div>
+          <div className="ct-manifesto-content"><h2>It's not a test.<br/><em>It's a way in.</em></h2><p>Not another quiz with random scores. A personal experience built around the people in your life. You choose the questions, add your own words and invite someone to answer. Then you see where your perspectives meet, where they differ, and what those little differences reveal.</p><p>Because knowing someone isn't about getting every answer right. It's about being curious enough to ask.</p></div>
+        </section>
+
+        <section className="ct-how" id="how-it-works">
+          <div className="ct-section-heading"><div><span className="ct-eyebrow">THE INVESTIGATION</span><h2>Three moves.<br/><em>One shared discovery.</em></h2></div><p>From your first question to the final reveal, the experience is yours to shape.</p></div>
+          <div className="ct-steps">
+            <article className="ct-step ct-step-one"><span className="ct-step-number">01</span><div className="ct-step-icon">✳</div><span className="ct-step-tag">THE SETUP</span><h3>Create the experience.</h3><p>Give it a name, choose a theme, add photos and pick the questions that matter. You can use our question library or write your own.</p><div className="ct-step-visual ct-visual-builder"><span>YOUR QUESTION SET</span><b>What makes me feel understood?</b><i>Communication · Values · Personality</i><div><span>12 QUESTIONS</span><span>YOUR RULES</span></div></div></article>
+            <article className="ct-step ct-step-two"><span className="ct-step-number">02</span><div className="ct-step-icon">↗</div><span className="ct-step-tag">THE INVITATION</span><h3>Share one private link.</h3><p>Send it to a friend, partner or your group. They open the link and take part directly. No respondent account is needed.</p><div className="ct-step-visual ct-visual-link"><span>YOUR PRIVATE INVITE</span><strong>connectiontheory.app/…</strong><i>Copied. Ready to share.</i><div>↗</div></div></article>
+            <article className="ct-step ct-step-three"><span className="ct-step-number">03</span><div className="ct-step-icon">⌁</div><span className="ct-step-tag">THE REVEAL</span><h3>See what connects.</h3><p>Compare both perspectives, discover the answers you share and explore the places where you see things differently.</p><div className="ct-step-visual ct-visual-result"><span>YOUR CONNECTION SNAPSHOT</span><div className="ct-result-meter"><b>82%</b><i>IN SYNC</i></div><div className="ct-result-bars"><i></i><i></i><i></i></div><small>A starting point for a better conversation.</small></div></article>
+          </div>
+        </section>
+
+        <section className="ct-audience" id="who-its-for">
+          <div className="ct-audience-heading"><span className="ct-eyebrow">MADE FOR YOUR PEOPLE</span><h2>Every connection<br/>has its own <em>language.</em></h2><p>Make an experience for one person or bring a whole group into the same story.</p></div>
+          <div className="ct-audience-grid"><article><span>01 / TWO PEOPLE</span><h3>For the two of you.</h3><p>See how well you know a friend, partner, sibling or someone you're just getting to know.</p><b>INDIVIDUAL EXPERIENCE ↗</b></article><article><span>02 / THE WHOLE CREW</span><h3>For your group.</h3><p>Bring friends or family together. Everyone answers through one shared link and gets their own perspective.</p><b>GROUP EXPERIENCE ↗</b></article><article><span>03 / JUST FOR FUN</span><h3>For the unexpected.</h3><p>Break the ice, start a conversation, settle a friendly debate or discover something new.</p><b>YOUR QUESTIONS. YOUR RULES. ↗</b></article></div>
+        </section>
+
+        <section className="ct-final-cta"><div><span className="ct-eyebrow">THE CASE IS OPEN</span><h2>Someone comes to mind.<br/><em>Start there.</em></h2><p>Build a little experience around your connection. The most interesting part is what you discover together.</p><a className="platform-button" href="/register">Create your first experience <span>↗</span></a></div><div className="ct-final-mark"><ConnectionMark/><span>CONNECTION<br/>THEORY</span><small>SOME CONNECTIONS ARE<br/>WORTH INVESTIGATING.</small></div></section>
+        <footer className="ct-footer"><a className="platform-brand" href="/platform"><ConnectionMark/> <span>Connection Theory</span></a><span>Some connections are worth investigating.</span><a href="/login">Creator log in ↗</a></footer>
+      </main>    )
   }
 
 
