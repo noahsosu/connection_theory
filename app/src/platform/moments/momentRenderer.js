@@ -37,10 +37,18 @@ function drawBrand(ctx, dark = false) {
   ctx.fillStyle = dark ? '#fff8f2' : '#382632'
   ctx.font = '700 34px Arial, sans-serif'
   ctx.fillText('CONNECTION THEORY', 76, 100)
-  ctx.fillStyle = '#b68a52'
+  ctx.strokeStyle = '#b68a52'
+  ctx.lineWidth = 6
   ctx.beginPath()
-  ctx.arc(1002, 88, 9, 0, Math.PI * 2)
-  ctx.fill()
+  ctx.arc(995, 84, 22, 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.moveTo(1011, 100)
+  ctx.lineTo(1035, 124)
+  ctx.stroke()
+  ctx.fillStyle = '#b68a52'
+  ctx.font = '22px Arial, sans-serif'
+  ctx.fillText('♥', 984, 92)
   ctx.font = '500 20px Arial, sans-serif'
   ctx.fillStyle = dark ? '#f4dfe4' : '#806d70'
   ctx.fillText('SOME CONNECTIONS ARE WORTH INVESTIGATING.', 76, 146)
@@ -120,7 +128,8 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   ctx.fillStyle = muted
   wrapText(ctx, card.subtitle, 80, 920, 900, 38, 2)
 
-  if (card.person?.name && card.type !== 'minimal-score') {
+  const hasPortraits = card.person?.name && ['individual-spotlight', 'duo-spotlight', 'individual-verdict', 'quote-card'].includes(card.type)
+  if (hasPortraits) {
     const creatorPortrait = await loadImage(card.creatorImage)
     const recipientPortrait = await loadImage(card.recipientImage)
     const drawPortrait = (image, x, label) => {
@@ -206,7 +215,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   } else if (card.categoryScores?.length) {
     ctx.fillStyle = foreground
     ctx.font = '700 27px Arial, sans-serif'
-    const categoryStart = card.person ? 1220 : 1080
+    const categoryStart = 1080
     ctx.fillText('THE EVIDENCE, BY CATEGORY', 80, categoryStart)
     card.categoryScores.slice(0, 4).forEach((category, index) => {
       const y = categoryStart + 70 + index * 74
@@ -233,8 +242,11 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   roundedRect(ctx, 76, kevinY, 928, 310, 28)
   ctx.fill()
   if (kevin) {
-    const size = 270
-    ctx.drawImage(kevin, 92, kevinY + 18, size, size)
+    const maxSize = 270
+    const scale = Math.min(maxSize / kevin.width, maxSize / kevin.height)
+    const width = kevin.width * scale
+    const height = kevin.height * scale
+    ctx.drawImage(kevin, 92 + (maxSize - width) / 2, kevinY + 18 + (maxSize - height) / 2, width, height)
   }
   ctx.fillStyle = foreground
   ctx.font = '700 25px Arial, sans-serif'
