@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react'
 import WelcomeScene from '../scenes/WelcomeScene'
-import IntroScene from '../scenes/IntroScene'
 import CharacterIntroScene from '../scenes/CharacterIntroScene'
-import PhotoReactionScene from '../scenes/PhotoReactionScene'
 import QuestionnaireScene from '../scenes/QuestionnaireScene'
 import ResultsPlaceholderScene from '../scenes/ResultsPlaceholderScene'
 import FinalMessageScene from '../scenes/FinalMessageScene'
@@ -26,27 +24,32 @@ export default function CustomerDemoExperience({ experience, token }) {
   const [submitError, setSubmitError] = useState('')
 
   const questions = experience.questions || []
+  const isGroupExperience = experience.experienceMode === 'group'
   const creatorName = experience.creatorName?.trim() || 'The creator'
   const recipientName = (respondentName || experience.recipientName)?.trim() || 'Our guest'
   const theme = THEME_NAMES.includes(experience.theme) ? experience.theme : 'rose'
   const config = useMemo(() => ({
     productName: experience.title || 'Connection Theory',
     tagline: 'Some connections are worth investigating.',
+    experienceMode: isGroupExperience ? 'group' : 'individual',
     participants: {
       personA: { name: creatorName, role: 'the creator whose answers are already on file', photo: experience.creatorImageUrl || '' },
-      personB: { name: recipientName, role: 'the guest completing the other side of the comparison', photo: experience.recipientImageUrl || '' },
+      personB: { name: recipientName, role: 'the guest completing this response', photo: experience.recipientImageUrl || '' },
     },
     detective: { name: 'Kevin', role: 'host, chief investigator and self-appointed executive producer' },
     copy: {
-      welcome: 'Welcome to the investigation. I’m Kevin: your host, chief investigator and the only bear in this room qualified to say “objection” with a straight face. I’ll guide you through the clues, keep the proceedings lively and try not to let my personal opinions contaminate the evidence. No promises.',
-      intro: 'Two people. One case file. A collection of questions that may reveal where your answers line up and where they take completely different routes. This is a playful comparison, not a scientific verdict. I host the show; the answers do the talking.',
-      invitation: 'Allow me to introduce the people at the centre of today’s investigation. One set of answers is already on file. The other side is about to be completed. I have reviewed the evidence so far, and naturally, I have several opinions.',
-      finalMessage: experience.closingMessage || 'You have reached the end of the investigation. Compare your answers, talk about the surprises and decide what the connection means yourselves. I provide the commentary; I do not make the decisions.',
+      welcome: 'Well, well. Another connection to investigate. I’m Kevin, your chief investigator. I’ll ask the questions. You provide the evidence. Let’s see what we uncover.',
+      invitation: isGroupExperience
+        ? `I’ve got ${creatorName}’s answers on file. You’re part of a bigger group investigation. Your answers will help reveal what connects the crew. Try not to make the evidence too interesting.`
+        : `I’ve got ${creatorName}’s answers on file. Now I need yours. Let’s see where you line up and where you surprise each other.`,
+      finalMessage: isGroupExperience
+        ? 'Your answers are now part of the group’s case file. Compare the results, talk about the surprises and see what connects the crew. I provide the commentary; the evidence gets the final word.'
+        : experience.closingMessage || 'You’ve reached the end of the investigation. Compare your answers, talk about the surprises and decide what the connection means. I provide the commentary; the evidence gets the final word.',
     },
-  }), [experience, creatorName, recipientName])
+  }), [experience, creatorName, recipientName, isGroupExperience])
 
   function advance() {
-    const order = ['welcome', 'intro', 'characters', 'photoReaction', 'questionnaire']
+    const order = ['welcome', 'participants', 'questionnaire']
     const index = order.indexOf(scene)
     setScene(order[index + 1] || scene)
   }
@@ -96,9 +99,7 @@ export default function CustomerDemoExperience({ experience, token }) {
 
   if (scene === 'name') return <div className={themed}><main className="recipient-name-shell"><section className="recipient-name-card"><span className="recipient-brand">Connection Theory</span><span className="recipient-kicker">BEFORE WE BEGIN</span><h1>What should we call you?</h1><p>This is a group experience. Add your name so the creator can recognise your response in their dashboard.</p><form onSubmit={(event) => { event.preventDefault(); const name = respondentName.trim(); if (name.length < 2 || name.length > 80) { setNameError('Enter a name between 2 and 80 characters.'); return } setNameError(''); setScene('welcome') }}><label htmlFor="respondent-name">Your name</label><input id="respondent-name" value={respondentName} onChange={(event) => { setRespondentName(event.target.value); setNameError('') }} maxLength={80} autoComplete="name" placeholder="Enter your name" required /><button type="submit">Continue <span>→</span></button>{nameError && <p role="alert">{nameError}</p>}</form></section></main></div>
   if (scene === 'welcome') return <div className={themed}><WelcomeScene config={config} onAdvance={advance} onExit={() => setScene('exited')} /></div>
-  if (scene === 'intro') return <div className={themed}><IntroScene config={config} onAdvance={advance} onExit={() => setScene('exited')} /></div>
-  if (scene === 'characters') return <div className={themed}><CharacterIntroScene config={config} onAdvance={advance} onExit={() => setScene('exited')} /></div>
-  if (scene === 'photoReaction') return <div className={themed}><PhotoReactionScene config={config} onAdvance={advance} onExit={() => setScene('exited')} /></div>
+  if (scene === 'participants') return <div className={themed}><CharacterIntroScene config={config} onAdvance={advance} onExit={() => setScene('exited')} /></div>
   if (scene === 'questionnaire') return <div className={themed}><QuestionnaireScene questions={questions} config={config} answers={answers} currentQuestionIndex={questionIndex} onAnswer={saveAnswer} onSkip={skipAnswer} onBack={() => setQuestionIndex((index) => Math.max(0, index - 1))} onComplete={completeQuestionnaire} onExit={() => setScene('exited')} /></div>
   if (scene === 'results') return <div className={themed}><ResultsPlaceholderScene result={result} questions={questions} config={config} saveStatus={saveStatus} onContinue={() => setScene('final')} onExit={() => setScene('exited')} />{submitError && <p className="customer-demo-save-error">{submitError}</p>}</div>
   if (scene === 'final') return <div className={themed}><FinalMessageScene config={config} response={finalResponse} saveStatus={finalSaveStatus} onRespond={saveFinalResponse} onExit={() => setScene('exited')} /></div>
