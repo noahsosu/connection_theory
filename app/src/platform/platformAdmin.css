@@ -195,3 +195,8 @@
  .platform-admin-account-footer{align-items:flex-start;flex-direction:column}
  .platform-admin-inline-link{flex-wrap:wrap}
 }
+
+/* Keep the complete recipient URL readable in the global Experiences table. */
+.platform-admin-inline-link .platform-admin-url-text{display:block;max-width:260px;overflow-wrap:anywhere;line-height:1.45;color:var(--color-burgundy);font-size:10px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.platform-admin-inline-link .platform-admin-url-text:hover{color:var(--color-ink)}
+@media(max-width:600px){.platform-admin-inline-link .platform-admin-url-text{min-width:190px;max-width:240px}}
