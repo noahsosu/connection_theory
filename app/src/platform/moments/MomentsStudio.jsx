@@ -51,7 +51,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
     setBusy('download')
     setNotice('')
     try {
-      await downloadMomentCard(activeCard, selectedIds)
+      await downloadMomentCard(activeCard, selectedIds, previewFile)
       setNotice('Your card has been saved.')
     } catch (error) {
       setNotice(error.message || 'Could not save this card.')
@@ -108,7 +108,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
               </div>
             )}
             <div className="moments-share-actions">
-              <button type="button" className="moments-download-button" onClick={handleDownload} disabled={Boolean(busy) || !currentRosterHasSelection}><Download size={17}/>{busy === 'download' ? 'Preparing…' : 'Save image'}</button>
+              <button type="button" className="moments-download-button" onClick={handleDownload} disabled={Boolean(busy) || !previewFile || !currentRosterHasSelection}><Download size={17}/>{busy === 'download' ? 'Saving…' : previewFile ? 'Save image' : 'Preparing card…'}</button>
               <button type="button" className="moments-share-button" onClick={handleShare} disabled={Boolean(busy) || !previewFile || (isRoster && !selectedIds.length)}><Share2 size={17}/>{busy === 'share' ? 'Sharing…' : previewFile ? 'Share card' : 'Preparing card…'}</button>
             </div>
             {notice && <p className="moments-notice" role="status">{notice}</p>}
