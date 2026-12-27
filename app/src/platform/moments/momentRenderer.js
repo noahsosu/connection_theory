@@ -97,7 +97,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   ctx.fillRect(76, 500, 118, 8)
   ctx.fillStyle = foreground
   ctx.font = '700 100px Arial, sans-serif'
-  const scoreText = card.score === null ? '—' : `${card.score}%`
+  const scoreText = card.displayValue || (card.score === null ? '—' : `${card.score}%`)
   ctx.fillText(scoreText, 76, 730)
   ctx.font = '600 34px Arial, sans-serif'
   ctx.fillStyle = muted
@@ -105,6 +105,30 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   ctx.font = '400 27px Arial, sans-serif'
   ctx.fillStyle = muted
   wrapText(ctx, card.subtitle, 80, 920, 900, 38, 2)
+
+  if (card.person?.name) {
+    const creatorPortrait = await loadImage(card.creatorImage)
+    const recipientPortrait = await loadImage(card.recipientImage)
+    const drawPortrait = (image, x, label) => {
+      ctx.save()
+      ctx.beginPath()
+      ctx.arc(x + 54, 1048, 48, 0, Math.PI * 2)
+      ctx.clip()
+      if (image) ctx.drawImage(image, x, 1000, 96, 96)
+      else {
+        ctx.fillStyle = 'rgba(255,255,255,.22)'
+        ctx.fillRect(x, 1000, 96, 96)
+      }
+      ctx.restore()
+      ctx.fillStyle = foreground
+      ctx.font = '500 19px Arial, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(String(label).slice(0, 18), x + 48, 1124)
+      ctx.textAlign = 'left'
+    }
+    drawPortrait(creatorPortrait, 300, card.creatorName || 'Creator')
+    drawPortrait(recipientPortrait, 660, card.person.name)
+  }
 
   if (card.type === 'group-roster' || card.type === 'group-highlights' || card.type === 'group-standout' || card.type === 'group-surprise') {
     let people = card.people || []
@@ -135,9 +159,10 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   } else if (card.categoryScores?.length) {
     ctx.fillStyle = foreground
     ctx.font = '700 27px Arial, sans-serif'
-    ctx.fillText('THE EVIDENCE, BY CATEGORY', 80, 1080)
-    card.categoryScores.slice(0, 6).forEach((category, index) => {
-      const y = 1150 + index * 88
+    const categoryStart = card.person ? 1220 : 1080
+    ctx.fillText('THE EVIDENCE, BY CATEGORY', 80, categoryStart)
+    card.categoryScores.slice(0, 5).forEach((category, index) => {
+      const y = categoryStart + 70 + index * 74
       ctx.fillStyle = foreground
       ctx.font = '500 25px Arial, sans-serif'
       ctx.fillText(category.label, 80, y)
@@ -154,30 +179,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
         ctx.fill()
       }
     })
-  } else if (card.person?.name) {
-    const creatorPortrait = await loadImage(card.creatorImage)
-    const recipientPortrait = await loadImage(card.recipientImage)
-    const drawPortrait = (image, x, label) => {
-      ctx.save()
-      ctx.beginPath()
-      ctx.arc(x + 54, 1045, 54, 0, Math.PI * 2)
-      ctx.clip()
-      if (image) ctx.drawImage(image, x, 991, 108, 108)
-      else {
-        ctx.fillStyle = 'rgba(255,255,255,.22)'
-        ctx.fillRect(x, 991, 108, 108)
-      }
-      ctx.restore()
-      ctx.fillStyle = foreground
-      ctx.font = '500 20px Arial, sans-serif'
-      ctx.textAlign = 'center'
-      ctx.fillText(label, x + 54, 1135)
-      ctx.textAlign = 'left'
-    }
-    drawPortrait(creatorPortrait, 280, card.creatorName || 'Creator')
-    drawPortrait(recipientPortrait, 650, card.person.name)
   }
-
 
   const kevinY = 1450
   ctx.fillStyle = 'rgba(255,255,255,.18)'
