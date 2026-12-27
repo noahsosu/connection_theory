@@ -463,6 +463,9 @@ function PlatformApp({ route }) {
             </div>
             <div className="ct-floating-note ct-note-bottom"><span>THE DISCOVERY</span><strong>Closer than you think.</strong><small>YOUR RESULTS ARE IN</small></div>
             <div className="ct-stage-stamp">SOME CONNECTIONS<br/>ARE WORTH INVESTIGATING.</div>
+            <div className="ct-evidence-chip ct-evidence-chip--one"><span>FIELD NOTE 01</span><strong>The little things matter.</strong></div>
+            <div className="ct-evidence-chip ct-evidence-chip--two"><span>CASE STATUS</span><strong>Open · Curious</strong></div>
+            <div className="ct-stage-orbit-label">NOTICE THE DETAILS <i>✳</i> FOLLOW THE CONNECTION</div>
           </div>
         </section>
 
@@ -498,7 +501,7 @@ function PlatformApp({ route }) {
     return (
       <main className="account-shell">
         <nav className="platform-nav"><a className="platform-brand" href="/platform"><ConnectionMark /> Connection Theory</a><a href="/platform" className="platform-text-link">Back to website</a></nav>
-        <div className="account-experience-layout"><aside className="account-story"><span className="ct-eyebrow">SOME CONNECTIONS ARE WORTH INVESTIGATING</span><h2>{registering ? <>Start with<br/><em>a question.</em></> : <>Your next<br/><em>discovery awaits.</em></>}</h2><p>{registering ? 'Build a personal experience around the people who matter. Choose what to ask, share a link and discover what connects you.' : 'Pick up where you left off. Your experiences, questions and discoveries are waiting in your workspace.'}</p><div className="account-story-card"><span>FILE NO. 001</span><strong>What is one thing<br/>I should know about you?</strong><small>THE FIRST QUESTION IS YOURS TO ASK.</small></div><div className="account-story-foot">CONNECTION THEORY <span>✳</span></div></aside><section className="account-panel">
+        <div className="account-experience-layout"><aside className="account-story"><span className="ct-eyebrow">SOME CONNECTIONS ARE WORTH INVESTIGATING</span><h2>{registering ? <>Start with<br/><em>a question.</em></> : <>Your next<br/><em>discovery awaits.</em></>}</h2><p>{registering ? 'Build a personal experience around the people who matter. Choose what to ask, share a link and discover what connects you.' : 'Pick up where you left off. Your experiences, questions and discoveries are waiting in your workspace.'}</p><div className="account-story-card"><span>FILE NO. 001 · PERSONAL CONNECTION</span><strong>What is one thing<br/>I should know about you?</strong><small>THE FIRST QUESTION IS YOURS TO ASK.</small><div className="account-story-card-mark">↗</div></div><div className="account-story-orbit" aria-hidden="true"><i></i><i></i><i></i><span>CT</span></div><img className="account-story-kevin" src="/assets/kevin/Kevin/Expression/Kevin_Standard.webp" alt="" aria-hidden="true"/><div className="account-story-foot">CONNECTION THEORY <span>✳</span></div></aside><section className="account-panel">
           <span className="platform-kicker">{registering ? 'CREATE YOUR WORKSPACE' : 'WELCOME BACK'}</span>
           <h1>{registering ? <>A space for<br /><em>your stories.</em></> : <>Good to see<br /><em>you again.</em></>}</h1>
           <p>{registering ? 'Create an account to keep your experiences and responses together.' : 'Sign in to return to your experiences and responses.'}</p>
