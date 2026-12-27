@@ -143,6 +143,20 @@ export function buildMomentCards(experience, responses = []) {
         score, person, experience, responseId: response.id,
         mode, participantCount: 1, spread: 0, outlier: false,
       }))
+      cards.push(buildCard({
+        id: `individual-${response.id}-duo`, type: 'duo-spotlight',
+        title: `${experience.creatorName || 'The creator'} + ${person.name}`,
+        subtitle: 'Two perspectives. One investigation.',
+        score, person, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
+      cards.push(buildCard({
+        id: `individual-${response.id}-casefile`, type: 'case-file',
+        title: 'Investigation complete',
+        subtitle: `${comparison.answeredCount} answers compared · ${comparison.sharedAnswers.length} shared`,
+        score, person, categoryScores, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
     })
     return cards
   }
@@ -225,6 +239,20 @@ export function buildMomentCards(experience, responses = []) {
     title: 'One group. Many perspectives. One case file.',
     subtitle: 'Connection Theory group investigation',
     score: overall, people, experience, responseId: 'group-quote',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-team', type: 'group-team',
+    title: `${participantCount} people. One investigation.`,
+    subtitle: 'Meet the people in this case file',
+    score: overall, people, experience, responseId: 'group-team',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-distribution', type: 'group-distribution',
+    title: 'The score distribution',
+    subtitle: 'A wider look at the group's results',
+    score: overall, people, experience, responseId: 'group-distribution',
     mode, participantCount, spread, outlier,
   }))
   people.forEach((person) => {
