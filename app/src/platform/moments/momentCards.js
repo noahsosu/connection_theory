@@ -51,6 +51,8 @@ function buildCard({ id, type, title, subtitle, score, person, people, categoryS
     kevin, theme, experienceTitle: experience.title || 'Connection Theory experience',
     creatorName: experience.creatorName || 'The creator',
     participantCount,
+    creatorImage: experience.images?.creator || null,
+    recipientImage: experience.images?.recipient || null,
   }
 }
 
@@ -98,6 +100,48 @@ export function buildMomentCards(experience, responses = []) {
         score, person, experience, responseId: response.id,
         mode, participantCount: 1, spread: 0, outlier: false,
       }))
+      cards.push(buildCard({
+        id: `individual-${response.id}-shared`, type: 'shared-answers',
+        title: `${comparison.sharedAnswers.length} answers matched`,
+        subtitle: 'The moments you saw things the same way',
+        score, person, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
+      cards.push(buildCard({
+        id: `individual-${response.id}-differences`, type: 'different-answers',
+        title: `${comparison.differences.length} answers differed`,
+        subtitle: 'Different perspectives are part of the story',
+        score, person, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
+      const strongestCategory = Object.values(comparison.categoryScores || {}).filter((item) => item.score !== null).sort((a, b) => b.score - a.score)[0]
+      cards.push(buildCard({
+        id: `individual-${response.id}-strength`, type: 'strongest-category',
+        title: strongestCategory ? `${strongestCategory.score}% in ${strongestCategory.label}` : 'More evidence needed',
+        subtitle: 'Your strongest shared category',
+        score, person, categoryScores, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
+      cards.push(buildCard({
+        id: `individual-${response.id}-quote`, type: 'quote-card',
+        title: 'Some connections are worth investigating.',
+        subtitle: `${experience.creatorName || 'The creator'} × ${person.name}`,
+        score, person, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
+      cards.push(buildCard({
+        id: `individual-${response.id}-case-note`, type: 'case-note',
+        title: scoreLabel(score), subtitle: `Investigation notes for ${person.name}`,
+        score, person, categoryScores, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
+      cards.push(buildCard({
+        id: `individual-${response.id}-minimal`, type: 'minimal-score',
+        title: score === null ? '—' : `${score}%`,
+        subtitle: 'A connection worth investigating',
+        score, person, experience, responseId: response.id,
+        mode, participantCount: 1, spread: 0, outlier: false,
+      }))
     })
     return cards
   }
@@ -131,6 +175,48 @@ export function buildMomentCards(experience, responses = []) {
     id: 'group-highlights', type: 'group-highlights',
     title: 'The group highlights', subtitle: 'The highest and lowest scores',
     score: overall, people, experience, responseId: 'group-highlights',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-average', type: 'group-average',
+    title: overall === null ? 'Scores are still coming in' : `The group average is ${overall}%`,
+    subtitle: `${participantCount} individual investigations`,
+    score: overall, people, experience, responseId: 'group-average',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-range', type: 'group-range',
+    title: `${spread} percentage-point spread`,
+    subtitle: 'How close or different the group scores are',
+    score: overall, people, experience, responseId: 'group-range',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-standout', type: 'group-standout',
+    title: 'The standout connection',
+    subtitle: 'The highest individual score in the group',
+    score: validScores.length ? Math.max(...validScores) : null, people, experience, responseId: 'group-standout',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-surprise', type: 'group-surprise',
+    title: 'The unexpected result',
+    subtitle: 'A look at the widest differences',
+    score: validScores.length ? Math.min(...validScores) : null, people, experience, responseId: 'group-surprise',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-quick', type: 'group-quick',
+    title: overall === null ? 'Case still open' : `${overall}%`,
+    subtitle: `The ${experience.title || 'group'} investigation`,
+    score: overall, people, experience, responseId: 'group-quick',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
+    id: 'group-quote', type: 'group-quote',
+    title: 'One group. Many perspectives. One case file.',
+    subtitle: 'Connection Theory group investigation',
+    score: overall, people, experience, responseId: 'group-quote',
     mode, participantCount, spread, outlier,
   }))
   people.forEach((person) => {
