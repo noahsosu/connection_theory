@@ -108,7 +108,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
             )}
             <div className="moments-share-actions">
               <button type="button" className="moments-download-button" onClick={handleDownload} disabled={Boolean(busy) || (isRoster && !selectedIds.length)}><Download size={17}/>{busy === 'download' ? 'Preparing…' : 'Save image'}</button>
-              <button type="button" className="moments-share-button" onClick={handleShare} disabled={Boolean(busy) || (isRoster && !selectedIds.length)}><Share2 size={17}/>{busy === 'share' ? 'Preparing…' : 'Share card'}</button>
+              <button type="button" className="moments-share-button" onClick={handleShare} disabled={Boolean(busy) || !previewFile || (isRoster && !selectedIds.length)}><Share2 size={17}/>{busy === 'share' ? 'Sharing…' : previewFile ? 'Share card' : 'Preparing card…'}</button>
             </div>
             {notice && <p className="moments-notice" role="status">{notice}</p>}
             <p className="moments-footnote">Your cards are generated from this experience only. Group participant scores are not shared unless you select a card that includes them.</p>
