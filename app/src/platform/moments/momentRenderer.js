@@ -55,8 +55,9 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
 
   const cover = card.theme?.type === 'cover' ? await loadImage(card.theme.image) : null
   const kevin = await loadImage(card.kevin?.image)
-  const isDark = card.theme?.backgroundId === 'midnight-burgundy'
-  const base = isDark ? '#2b1d2b' : card.theme?.backgroundId === 'rose-evidence' ? '#ead8d6' : card.theme?.backgroundId === 'golden-verdict' ? '#eee1c4' : '#f5eee8'
+  const backgroundId = cover ? null : (card.theme?.fallbackBackgroundId || card.theme?.backgroundId)
+  const isDark = backgroundId === 'midnight-burgundy'
+  const base = isDark ? '#2b1d2b' : backgroundId === 'rose-evidence' ? '#ead8d6' : backgroundId === 'golden-verdict' ? '#eee1c4' : '#f5eee8'
   ctx.fillStyle = base
   ctx.fillRect(0, 0, WIDTH, HEIGHT)
 
