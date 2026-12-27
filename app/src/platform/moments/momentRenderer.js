@@ -287,7 +287,7 @@ export async function shareMomentCard(card, selectedParticipantIds = null, prepa
     const canvas = await renderMomentCard(card, selectedParticipantIds)
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
     if (!blob) throw new Error('The card image could not be created.')
-    file = new File([blob], `connection-theory-${card.id}.png`, { type: 'image/png' })
+    file = typeof File !== 'undefined' ? new File([blob], `connection-theory-${card.id}.png`, { type: 'image/png' }) : blob
   }
   if (navigator.canShare?.({ files: [file] }) && navigator.share) {
     const sharePromise = navigator.share({ files: [file], title: 'Connection Theory', text: 'Some connections are worth investigating.' })
@@ -297,7 +297,7 @@ export async function shareMomentCard(card, selectedParticipantIds = null, prepa
   const url = URL.createObjectURL(file)
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = file.name
+  anchor.download = file.name || `connection-theory-${card.id}.png`
   document.body.appendChild(anchor)
   anchor.click()
   anchor.remove()
