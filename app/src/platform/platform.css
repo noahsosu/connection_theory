@@ -304,3 +304,5 @@
 .platform-button--danger:hover{background:#8e2f38!important}
 .confirm-dialog{border-radius:10px}
 @media(max-width:600px){.confirm-dialog{width:calc(100% - 28px);padding:22px}}
+
+.platform-hero h1::after{content:"";display:block;width:34px;height:1px;margin-top:20px;background:var(--color-gold)}
