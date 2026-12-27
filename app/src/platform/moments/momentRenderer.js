@@ -161,7 +161,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
     ctx.font = '700 27px Arial, sans-serif'
     const categoryStart = card.person ? 1220 : 1080
     ctx.fillText('THE EVIDENCE, BY CATEGORY', 80, categoryStart)
-    card.categoryScores.slice(0, 5).forEach((category, index) => {
+    card.categoryScores.slice(0, 4).forEach((category, index) => {
       const y = categoryStart + 70 + index * 74
       ctx.fillStyle = foreground
       ctx.font = '500 25px Arial, sans-serif'
