@@ -45,6 +45,7 @@ export default function ResultsPlaceholderScene({ result, saveStatus, onContinue
   const hostSubmissionNote = getKevinSubmissionMessage({
     creatorName: config.participants.personA.name,
     recipientName: config.participants.personB.name,
+    experienceMode: config.experienceMode,
   })
 
   return (
@@ -104,7 +105,7 @@ export default function ResultsPlaceholderScene({ result, saveStatus, onContinue
 
         <div className="kevin-confession">
           <Kevin expression="smirking" size="sm" />
-          <p>I am the host, not the judge. The comparison uses the creator’s saved answers and the guest’s submitted answers. The evidence gets the final word.</p>
+          <p>{config.experienceMode === 'group' ? 'I am the host, not the judge. This score compares your answers with the creator’s saved answers. Your response also adds evidence to the wider group case.' : 'I am the host, not the judge. The comparison uses the creator’s saved answers and your submitted answers. The evidence gets the final word.'}</p>
         </div>
       </div>
       <div className="scene__actions">
