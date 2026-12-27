@@ -42,6 +42,7 @@ export default function QuestionnaireScene({ answers, currentQuestionIndex, onAn
   const hostWelcome = getKevinHostWelcome({
     creatorName: config.participants.personA.name,
     recipientName: config.participants.personB.name,
+    experienceMode: config.experienceMode,
   })
 
   function advanceWith(optionId) {
@@ -91,7 +92,7 @@ export default function QuestionnaireScene({ answers, currentQuestionIndex, onAn
           transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
         >
           <p className="results-eyebrow">KEVIN’S CASE ROOM · CLUE {currentQuestionIndex + 1}</p>
-          <p className="question-kevin-intro">{currentQuestionIndex === 0 ? hostWelcome : getKevinQuestionIntro(question, currentQuestionIndex)}</p>
+          <p className="question-kevin-intro">{currentQuestionIndex === 0 ? hostWelcome : getKevinQuestionIntro(question, currentQuestionIndex, config.experienceMode)}</p>
           <h2 className="question-prompt">{question.prompt}</h2>
           <div className="question-options" role="group" aria-label={question.prompt}>
             {question.options.map((option) => (
