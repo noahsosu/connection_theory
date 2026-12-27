@@ -172,7 +172,7 @@
 .account-password-field>input{flex:1;min-width:0;padding-right:76px!important}
 .password-visibility-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:4px 7px;border:0;border-radius:4px;background:transparent;color:var(--p-rose-dark,#75464a);font:600 11px var(--p-sans);cursor:pointer}
 .password-visibility-toggle:hover{background:#f8f0ed}
-.password-visibility-toggle:focus-visible{outline:2px solid var(--p-rose,#a66c70);outline-offset:2px}
+.password-visibility-toggle:focus-visible{outline:2px solid var(--color-gold);outline-offset:2px}
 .account-form>label>small{font-size:10px;font-weight:400;line-height:1.5;color:var(--p-muted)}
 
 :root{--p-ink:var(--color-ink);--p-muted:#756771;--p-paper:var(--color-cream);--p-white:var(--color-surface);--p-rose:var(--color-rose);--p-rose-dark:var(--color-rose-deep);--p-line:var(--color-border);--p-blush:var(--color-blush-soft);--p-serif:var(--font-display);--p-sans:var(--font-body)}
@@ -299,3 +299,8 @@
 .creator-answer-section{border-color:var(--color-border);border-radius:10px;box-shadow:0 5px 20px rgba(66,42,49,.025)}
 .creator-answer-row select{border-radius:6px;outline-color:var(--color-burgundy)}
 @media(max-width:600px){.creator-answer-row{grid-template-columns:1fr}}
+
+.platform-button--danger{background:var(--color-danger)!important;color:#fff!important;box-shadow:none}
+.platform-button--danger:hover{background:#8e2f38!important}
+.confirm-dialog{border-radius:10px}
+@media(max-width:600px){.confirm-dialog{width:calc(100% - 28px);padding:22px}}
