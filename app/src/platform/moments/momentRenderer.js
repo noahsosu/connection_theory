@@ -177,12 +177,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
     drawPortrait(creatorPortrait, 280, card.creatorName || 'Creator')
     drawPortrait(recipientPortrait, 650, card.person.name)
   }
-    ctx.fillStyle = foreground
-    ctx.font = '600 30px Arial, sans-serif'
-    ctx.fillText('INVOLVED IN THIS INVESTIGATION', 80, 1110)
-    ctx.font = '700 48px Arial, sans-serif'
-    wrapText(ctx, card.person.name, 80, 1180, 850, 58, 1)
-  }
+
 
   const kevinY = 1450
   ctx.fillStyle = 'rgba(255,255,255,.18)'
