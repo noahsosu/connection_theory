@@ -76,4 +76,4 @@
   --max-width-content: 480px;
 }
 
-:root[data-palette="classic"]{--color-cream:#fbf4ec;--color-cream-soft:#f7ece1;--color-blush:#f4c6d1;--color-blush-soft:#fadce4;--color-rose:#d46a80;--color-rose-deep:#b2495f;--color-rose-dark:#8a2e43;--color-ink:#2b2130;--color-ink-soft:#5c4b5e;--color-border:rgba(43,33,48,.08)}
+:root[data-palette="classic"]{--color-cream:#fbf4ec;--color-cream-soft:#f7ece1;--color-blush:#f4c6d1;--color-blush-soft:#fadce4;--color-rose:#d46a80;--color-rose-deep:#b2495f;--color-rose-dark:#8a2e43;--color-ink:#2b2130;--color-ink-soft:#5c4b5e;--color-border:rgba(43,33,48,.08);--color-burgundy:#8a2e43;--color-burgundy-soft:#fadce4;--color-gold:#b2495f;--color-gold-soft:#f4c6d1}
