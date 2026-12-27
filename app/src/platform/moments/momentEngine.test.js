@@ -3,7 +3,7 @@ import { getKevinMomentStatementCount, selectKevinMoment, selectMomentTheme } fr
 
 describe('Connection Theory Moments engine', () => {
   it('provides a varied library of Kevin statements', () => {
-    expect(getKevinMomentStatementCount()).toBeGreaterThanOrEqual(20)
+    expect(getKevinMomentStatementCount()).toBeGreaterThanOrEqual(30)
   })
 
   it('matches high scores with a celebratory or impressed expression', () => {
@@ -24,6 +24,14 @@ describe('Connection Theory Moments engine', () => {
     expect(repeated).toEqual(first)
     const second = selectKevinMoment({ score: 90, mode: 'individual', experienceId: 'two', responseId: 'r1' })
     expect(second).toBeTruthy()
+  })
+
+  it('can select remarks that reflect the experience title', () => {
+    const remarks = Array.from({ length: 40 }, (_, index) => selectKevinMoment({
+      score: 82, mode: 'individual', title: 'Best Friend Investigation',
+      experienceId: 'friendship-case', responseId: `response-${index}`, cardType: 'individual-spotlight',
+    }).line)
+    expect(remarks.some((line) => line.includes('Friendship file'))).toBe(true)
   })
 
   it('uses the experience cover when available', () => {
