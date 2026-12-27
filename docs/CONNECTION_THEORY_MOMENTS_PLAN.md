@@ -48,12 +48,12 @@ Creators choose which participant-level information is published. Never silently
 - No changes to respondent flow, auth, RLS, existing published experiences or production data as part of the frontend feature branch.
 
 ## Delivery phases
-1. **Foundation (in progress):** statement/expression/theme engine and deterministic tests.
-2. **Card model:** derive individual and group card data from the existing results payload without altering score calculations.
-3. **Studio UI:** add the per-experience Moments entry point, previews, card selection and group privacy controls.
-4. **Image renderer:** 1080×1920 PNG renderer, cover/default backgrounds, Kevin expression and brand system.
-5. **Sharing:** download and native share with fallback.
-6. **Verification:** unit tests, build/lint, mobile preview, regression checks for existing results and respondent flows. Open a preview PR; production merge only after approval.
+1. [x] **Foundation:** 27 scenario-aware Kevin statements, expression mapping, deterministic selection and four default themes.
+2. [x] **Card model:** ten individual formats per respondent; ten group formats plus participant spotlights; group scoreboards paginate in six-person pages.
+3. [x] **Studio UI:** per-experience Results page entry point, live preview, card selection and group roster privacy selection.
+4. [x] **Image renderer:** 1080×1920 PNG renderer, cover/default backgrounds, Kevin expression and brand signature; creator/respondent portraits where available.
+5. [x] **Sharing:** PNG download and native file share with download fallback.
+6. [ ] **Verification:** full automated tests, lint, production build, real-device preview, Supabase migration verification and regression checks. Open a preview PR; production merge only after approval.
 
 ## Acceptance criteria
 - Every completed experience has its own Moments collection, including older experiences.
@@ -65,3 +65,22 @@ Creators choose which participant-level information is published. Never silently
 - The same card remains visually/content stable on repeat preview; different cards can vary.
 - PNG download works on mobile; native sharing is used when supported.
 - Existing score values, answer comparisons, auth, respondent experience and database security remain unchanged.
+
+
+## Live implementation checklist
+
+- [x] Feature branch created: `feature/connection-theory-moments-engine`.
+- [x] Draft PR opened: #18.
+- [x] Kevin statement library and expression selector implemented.
+- [x] Stable theme selector implemented with cover-first/default fallback.
+- [x] Individual card generator implemented (10 formats per completed response).
+- [x] Group card generator implemented (10 group formats plus one spotlight per participant).
+- [x] Large group scoreboards split into pages of six so no participant is omitted.
+- [x] Results page opens a Moments Studio for the current experience only.
+- [x] PNG renderer and mobile-native share/download actions implemented.
+- [x] Authenticated results RPC migration prepared to return the experience's existing image URLs.
+- [ ] Run full CI suite and address all failures.
+- [ ] Test image rendering with real Supabase Storage images and confirm CORS/download behaviour on Android.
+- [ ] Test real individual and group experiences, including large rosters and missing scores.
+- [ ] Apply the prepared Supabase migration only as part of the approved production release.
+- [ ] Final visual review and production approval.
