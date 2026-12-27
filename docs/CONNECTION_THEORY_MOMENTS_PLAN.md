@@ -27,7 +27,7 @@ Creators choose which participant-level information is published. Never silently
 
 ## Kevin content and expression engine
 - Maintain a curated statement library with IDs, scenario tags, score bands, group-size rules, spread/outlier rules, expression key and safe fallback.
-- Current first-pass library has 27 original lines. Expand to 30–40 after visual review.
+- Current first-pass library has 33 original lines. Expand to 30–40 after visual review.
 - Select based on mode, score, participant count, score spread/outlier, missing evidence and card type.
 - Match each statement to an existing expression asset from `KEVIN_EXPRESSIONS`. Never invent asset paths. The existing unavailable `thinking` image is excluded because it has a baked checkerboard; use a valid existing expression instead.
 - Stable hash selection based on experience + response + card type: repeated views of the same card stay consistent, while different experiences/participants can surface different lines.
@@ -48,8 +48,8 @@ Creators choose which participant-level information is published. Never silently
 - No changes to respondent flow, auth, RLS, existing published experiences or production data as part of the frontend feature branch.
 
 ## Delivery phases
-1. [x] **Foundation:** 27 scenario-aware Kevin statements, expression mapping, deterministic selection and four default themes.
-2. [x] **Card model:** ten individual formats per respondent; ten group formats plus participant spotlights; group scoreboards paginate in six-person pages.
+1. [x] **Foundation:** 33 scenario-aware Kevin statements, expression mapping, deterministic selection and four default themes.
+2. [x] **Card model:** twelve individual formats per respondent; twelve group formats plus participant spotlights; group scoreboards paginate in six-person pages.
 3. [x] **Studio UI:** per-experience Results page entry point, live preview, card selection and group roster privacy selection.
 4. [x] **Image renderer:** 1080×1920 PNG renderer, cover/default backgrounds, Kevin expression and brand signature; creator/respondent portraits where available.
 5. [x] **Sharing:** PNG download and native file share with download fallback.
