@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getKevinMomentStatementCount, selectKevinMoment, selectMomentTheme } from './momentEngine'
+import { getKevinMomentStatementCount, getMomentBackgrounds, selectKevinMoment, selectMomentTheme } from './momentEngine'
 
 describe('Connection Theory Moments engine', () => {
   it('provides a varied library of Kevin statements', () => {
@@ -35,7 +35,10 @@ describe('Connection Theory Moments engine', () => {
   })
 
   it('uses the experience cover when available', () => {
-    expect(selectMomentTheme({ coverImage: 'data:image/png;base64,abc' }).type).toBe('cover')
+    const theme = selectMomentTheme({ coverImage: 'data:image/png;base64,abc', experienceId: 'one', cardType: 'cover' })
+    expect(theme.type).toBe('cover')
+    expect(theme.fallbackBackgroundId).toBeTruthy()
+    expect(getMomentBackgrounds().length).toBeGreaterThanOrEqual(4)
   })
 
   it('selects a stable default theme when no cover exists', () => {
