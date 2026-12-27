@@ -9,6 +9,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
   const [activeId, setActiveId] = useState(cards[0]?.id || '')
   const [selectedIds, setSelectedIds] = useState([])
   const [previewUrl, setPreviewUrl] = useState('')
+  const [previewFile, setPreviewFile] = useState(null)
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
   const activeCard = cards.find((card) => card.id === activeId) || cards[0]
@@ -17,9 +18,18 @@ export default function MomentsStudio({ experience, responses, onClose }) {
   useEffect(() => {
     let live = true
     setPreviewUrl('')
+    setPreviewFile(null)
     if (!activeCard) return undefined
     renderMomentCard(activeCard, selectedIds)
-      .then((canvas) => { if (live) setPreviewUrl(canvas.toDataURL('image/png')) })
+      .then((canvas) => {
+        if (!live) return
+        setPreviewUrl(canvas.toDataURL('image/png'))
+        canvas.toBlob((blob) => {
+          if (live && blob && typeof File !== 'undefined') {
+            setPreviewFile(new File([blob], `connection-theory-${activeCard.id}.png`, { type: 'image/png' }))
+          }
+        }, 'image/png')
+      })
       .catch((error) => { if (live) setNotice(error.message || 'Preview could not be generated.') })
     return () => { live = false }
   }, [activeCard, selectedIds])
@@ -53,7 +63,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
     setBusy('share')
     setNotice('')
     try {
-      const result = await shareMomentCard(activeCard, selectedIds)
+      const result = await shareMomentCard(activeCard, selectedIds, previewFile)
       setNotice(result === 'shared' ? 'Your sharing options have opened.' : 'Image sharing is not supported here, so the card was downloaded instead.')
     } catch (error) {
       if (error.name !== 'AbortError') setNotice(error.message || 'Could not share this card.')
