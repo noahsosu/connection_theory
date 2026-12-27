@@ -14,6 +14,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
   const [notice, setNotice] = useState('')
   const activeCard = cards.find((card) => card.id === activeId) || cards[0]
   const isRoster = activeCard?.type === 'group-roster'
+  const currentRosterHasSelection = !isRoster || activeCard.people.some((person) => selectedIds.includes(person.id))
 
   useEffect(() => {
     let live = true
@@ -107,7 +108,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
               </div>
             )}
             <div className="moments-share-actions">
-              <button type="button" className="moments-download-button" onClick={handleDownload} disabled={Boolean(busy) || (isRoster && !selectedIds.length)}><Download size={17}/>{busy === 'download' ? 'Preparing…' : 'Save image'}</button>
+              <button type="button" className="moments-download-button" onClick={handleDownload} disabled={Boolean(busy) || !currentRosterHasSelection}><Download size={17}/>{busy === 'download' ? 'Preparing…' : 'Save image'}</button>
               <button type="button" className="moments-share-button" onClick={handleShare} disabled={Boolean(busy) || !previewFile || (isRoster && !selectedIds.length)}><Share2 size={17}/>{busy === 'share' ? 'Sharing…' : previewFile ? 'Share card' : 'Preparing card…'}</button>
             </div>
             {notice && <p className="moments-notice" role="status">{notice}</p>}
