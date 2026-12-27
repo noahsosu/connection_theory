@@ -138,3 +138,60 @@
 .platform-admin-question-list article{padding:16px 18px}
 .platform-admin-login{border-radius:18px;box-shadow:0 20px 60px rgba(65,33,47,.08)}
 @media(max-width:650px){.platform-admin-sidebar{background:#2c2130!important;padding:13px 16px}.platform-admin-sidebar .platform-brand{font-size:12px}.platform-admin-sidebar nav{gap:5px;margin-top:9px;scrollbar-width:none}.platform-admin-sidebar nav::-webkit-scrollbar{display:none}.platform-admin-sidebar nav button{flex:0 0 auto;border:1px solid #ffffff22;border-radius:30px;padding:9px 12px;font-size:9px}.platform-admin-sidebar nav button.is-active{box-shadow:none;border-color:#e9aab5;background:#ffffff1e}.platform-admin-topbar{height:54px}.platform-admin-content{padding:28px 15px 55px}.platform-admin-content>h1{font-size:38px}.platform-admin-stat-grid{grid-template-columns:1fr 1fr}.platform-admin-table-wrap{border-radius:10px}.platform-admin-review-list article{gap:12px}}
+
+
+/* Account directory and account-level published experience management */
+.platform-admin-accounts{display:grid;gap:22px}
+.platform-admin-accounts-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:25px 27px;border:1px solid rgba(99,48,68,.12);border-radius:16px;background:linear-gradient(125deg,#fffdfa 0%,#f7e9e8 100%);box-shadow:0 10px 30px rgba(65,33,47,.04)}
+.platform-admin-accounts-toolbar h2,.platform-admin-account-detail-heading h2{margin:9px 0 5px;font:500 clamp(27px,3vw,38px)/1.05 Georgia,serif;letter-spacing:-.045em;color:var(--color-ink)}
+.platform-admin-accounts-toolbar p,.platform-admin-account-detail-heading p{margin:0;color:var(--color-ink-soft);font-size:11px;line-height:1.7}
+.platform-admin-account-search{display:grid;gap:7px;min-width:min(100%,280px);font-size:9px;font-weight:800;color:var(--color-ink-soft)}
+.platform-admin-account-search input{width:100%;padding:12px 14px;border:1px solid var(--color-border);border-radius:9px;background:#fff;font:11px var(--p-sans);outline:none}
+.platform-admin-account-search input:focus{border-color:var(--color-burgundy);box-shadow:0 0 0 3px var(--color-burgundy-soft)}
+.platform-admin-account-detail-heading{position:relative;padding:25px 28px 24px;border:1px solid rgba(99,48,68,.12);border-radius:16px;background:linear-gradient(125deg,#302331 0%,#63364b 100%);color:#fff;overflow:hidden}
+.platform-admin-account-detail-heading:after{content:"";position:absolute;width:240px;height:240px;right:-60px;top:-135px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+.platform-admin-account-detail-heading .platform-kicker{color:#edbdc7}
+.platform-admin-account-detail-heading h2{position:relative;z-index:1;color:#fff;font-size:clamp(31px,4vw,46px)}
+.platform-admin-account-detail-heading p{position:relative;z-index:1;color:#e5d3dc}
+.platform-admin-back{display:block;margin:0 0 24px;padding:0;border:0;background:none;color:#f0c5ce;font:700 10px var(--p-sans);cursor:pointer}
+.platform-admin-back:hover{color:#fff}
+.platform-admin-account-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.platform-admin-account-metrics article{min-width:0;padding:19px 20px;border:1px solid rgba(99,48,68,.12);border-radius:13px;background:#fffdfa;box-shadow:0 7px 22px rgba(65,33,47,.035)}
+.platform-admin-account-metrics strong,.platform-admin-account-metrics span{display:block}
+.platform-admin-account-metrics strong{overflow-wrap:anywhere;color:var(--color-burgundy);font:500 clamp(19px,2.3vw,27px) Georgia,serif;letter-spacing:-.035em}
+.platform-admin-account-metrics span{margin-top:7px;color:var(--color-ink-soft);font-size:9px}
+.platform-admin-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:15px 0 0}
+.platform-admin-section-heading h3{margin:7px 0 0;color:var(--color-ink);font:500 27px Georgia,serif;letter-spacing:-.04em}
+.platform-admin-section-heading>span{padding:7px 11px;border-radius:30px;background:var(--color-burgundy-soft);color:var(--color-burgundy);font-size:9px;font-weight:800}
+.platform-admin-experience-links{display:grid;gap:11px}
+.platform-admin-experience-links article{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px;border:1px solid rgba(99,48,68,.12);border-radius:13px;background:#fffdfa;box-shadow:0 7px 22px rgba(65,33,47,.035)}
+.platform-admin-experience-link-copy{display:grid;gap:7px;min-width:0}
+.platform-admin-experience-link-copy .platform-kicker{color:var(--color-gold)}
+.platform-admin-experience-link-copy h4{margin:0;color:var(--color-ink);font:500 21px Georgia,serif}
+.platform-admin-experience-link-copy small{color:var(--color-ink-soft);font-size:9px}
+.platform-admin-experience-link-copy>a{max-width:100%;overflow-wrap:anywhere;color:var(--color-burgundy);font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.platform-admin-link-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.platform-admin-link-actions button,.platform-admin-link-actions a,.platform-admin-inline-link button,.platform-admin-inline-link a{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--color-border);border-radius:30px;background:#fff;color:var(--color-burgundy);font:700 9px var(--p-sans);text-decoration:none;cursor:pointer}
+.platform-admin-link-actions a{border-color:var(--color-burgundy);background:var(--color-burgundy);color:#fff}
+.platform-admin-link-actions button:hover,.platform-admin-inline-link button:hover{border-color:var(--color-burgundy);background:var(--color-burgundy-soft)}
+.platform-admin-inline-link{display:flex;align-items:center;gap:6px}
+.platform-admin-inline-link a,.platform-admin-inline-link button{padding:6px 9px;font-size:8px}
+.platform-admin-status{display:inline-flex;padding:5px 9px;border-radius:30px;background:#edf4ed;color:#416c4b;font-size:8px;font-weight:800}
+.platform-admin-status.is-suspended{background:#fae9e8;color:#a23d42}
+.platform-admin-account-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:15px;border-top:1px solid var(--color-border);color:var(--color-ink-soft);font-size:9px}
+.platform-admin-account-footer button{padding:9px 13px;border:1px solid var(--color-border);border-radius:30px;background:#fff;font:700 9px var(--p-sans);cursor:pointer}
+.platform-admin-account-footer button.is-danger{border-color:#e5c4c6;background:#fff5f4;color:var(--color-danger)}
+@media(max-width:850px){.platform-admin-account-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-admin-accounts-toolbar{align-items:stretch;flex-direction:column}.platform-admin-account-search{min-width:0}}
+@media(max-width:600px){
+ .platform-admin-accounts-toolbar{padding:19px;border-radius:13px}
+ .platform-admin-account-detail-heading{padding:20px;border-radius:13px}
+ .platform-admin-back{margin-bottom:20px}
+ .platform-admin-account-metrics{gap:8px}
+ .platform-admin-account-metrics article{padding:14px}
+ .platform-admin-account-metrics strong{font-size:21px}
+ .platform-admin-experience-links article{align-items:flex-start;flex-direction:column;padding:17px}
+ .platform-admin-link-actions{width:100%;flex-wrap:wrap}
+ .platform-admin-link-actions a,.platform-admin-link-actions button{flex:1}
+ .platform-admin-account-footer{align-items:flex-start;flex-direction:column}
+ .platform-admin-inline-link{flex-wrap:wrap}
+}
