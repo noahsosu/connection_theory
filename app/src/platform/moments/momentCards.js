@@ -252,7 +252,7 @@ export function buildMomentCards(experience, responses = []) {
   cards.push(buildCard({
     id: 'group-distribution', type: 'group-distribution',
     title: 'The score distribution',
-    subtitle: 'A wider look at the group's results',
+    subtitle: "A wider look at the group's results",
     score: overall, people, experience, responseId: 'group-distribution',
     mode, participantCount, spread, outlier,
   }))
