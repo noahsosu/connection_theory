@@ -119,7 +119,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   ctx.fillStyle = muted
   wrapText(ctx, card.subtitle, 80, 920, 900, 38, 2)
 
-  if (card.person?.name) {
+  if (card.person?.name && card.type !== 'minimal-score') {
     const creatorPortrait = await loadImage(card.creatorImage)
     const recipientPortrait = await loadImage(card.recipientImage)
     const drawPortrait = (image, x, label) => {
@@ -143,7 +143,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
     drawPortrait(recipientPortrait, 660, card.person.name)
   }
 
-  if (card.type === 'group-roster' || card.type === 'group-highlights' || card.type === 'group-standout' || card.type === 'group-surprise') {
+  if (card.type === 'group-roster' || card.type === 'group-highlights' || card.type === 'group-standout' || card.type === 'group-surprise' || card.type === 'group-team' || card.type === 'group-distribution') {
     let people = card.people || []
     if (card.type === 'group-roster' && selectedParticipantIds) {
       const selected = new Set(selectedParticipantIds)
@@ -155,20 +155,53 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
     }
     ctx.fillStyle = foreground
     ctx.font = '700 28px Arial, sans-serif'
-    ctx.fillText(card.type === 'group-roster' ? 'PARTICIPANT SCOREBOARD' : 'CASE HIGHLIGHTS', 80, 1080)
-    people.slice(0, 12).forEach((person, index) => {
-      const y = 1140 + index * 52
-      ctx.fillStyle = index % 2 ? 'rgba(255,255,255,.10)' : 'rgba(255,255,255,.18)'
-      roundedRect(ctx, 76, y - 30, 928, 42, 12)
-      ctx.fill()
-      ctx.fillStyle = foreground
-      ctx.font = '500 24px Arial, sans-serif'
-      ctx.fillText(`${index + 1}.  ${String(person.name).slice(0, 30)}`, 96, y)
-      ctx.textAlign = 'right'
-      ctx.font = '700 25px Arial, sans-serif'
-      ctx.fillText(person.score === null ? '—' : `${person.score}%`, 980, y)
-      ctx.textAlign = 'left'
-    })
+    const heading = card.type === 'group-roster' ? 'PARTICIPANT SCOREBOARD' : card.type === 'group-team' ? 'THE INVESTIGATION TEAM' : card.type === 'group-distribution' ? 'HOW THE SCORES ARE SPREAD' : 'CASE HIGHLIGHTS'
+    ctx.fillText(heading, 80, 1080)
+    if (card.type === 'group-team') {
+      people.slice(0, 8).forEach((person, index) => {
+        const col = index % 2
+        const row = Math.floor(index / 2)
+        const x = 76 + col * 470
+        const y = 1140 + row * 100
+        ctx.fillStyle = 'rgba(255,255,255,.18)'
+        roundedRect(ctx, x, y - 35, 430, 70, 16)
+        ctx.fill()
+        ctx.fillStyle = foreground
+        ctx.font = '600 25px Arial, sans-serif'
+        ctx.fillText(String(person.name).slice(0, 25), x + 20, y + 8)
+      })
+    } else if (card.type === 'group-distribution') {
+      people.filter((person) => person.score !== null).slice(0, 8).forEach((person, index) => {
+        const y = 1140 + index * 70
+        ctx.fillStyle = foreground
+        ctx.font = '500 22px Arial, sans-serif'
+        ctx.fillText(String(person.name).slice(0, 22), 80, y)
+        ctx.fillStyle = 'rgba(255,255,255,.25)'
+        roundedRect(ctx, 430, y - 20, 470, 12, 8)
+        ctx.fill()
+        ctx.fillStyle = '#b78b56'
+        roundedRect(ctx, 430, y - 20, 470 * person.score / 100, 12, 8)
+        ctx.fill()
+        ctx.textAlign = 'right'
+        ctx.font = '700 22px Arial, sans-serif'
+        ctx.fillText(`${person.score}%`, 1000, y)
+        ctx.textAlign = 'left'
+      })
+    } else {
+      people.slice(0, 6).forEach((person, index) => {
+        const y = 1140 + index * 52
+        ctx.fillStyle = index % 2 ? 'rgba(255,255,255,.10)' : 'rgba(255,255,255,.18)'
+        roundedRect(ctx, 76, y - 30, 928, 42, 12)
+        ctx.fill()
+        ctx.fillStyle = foreground
+        ctx.font = '500 24px Arial, sans-serif'
+        ctx.fillText(`${index + 1}.  ${String(person.name).slice(0, 30)}`, 96, y)
+        ctx.textAlign = 'right'
+        ctx.font = '700 25px Arial, sans-serif'
+        ctx.fillText(person.score === null ? '—' : `${person.score}%`, 980, y)
+        ctx.textAlign = 'left'
+      })
+    }
   } else if (card.categoryScores?.length) {
     ctx.fillStyle = foreground
     ctx.font = '700 27px Arial, sans-serif'
