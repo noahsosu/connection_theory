@@ -38,7 +38,7 @@ export default function CustomerDemoExperience({ experience, token }) {
     },
     detective: { name: 'Kevin', role: 'host, chief investigator and self-appointed executive producer' },
     copy: {
-      welcome: 'Well, well. Another connection to investigate. I’m Kevin, your chief investigator. I’ll ask the questions. You provide the evidence. Let’s see what we uncover.',
+      welcome: 'Well, well. Look what the evidence dragged in. I’m Kevin, chief investigator, sharp eye, and very limited patience for boring answers. I’ll ask the questions; you bring the evidence. Don’t worry, I only judge a little. Now, let’s see what connects you.',
       invitation: isGroupExperience
         ? `I’ve got ${creatorName}’s answers on file. You’re part of a bigger group investigation. Your answers will help reveal what connects the crew. Try not to make the evidence too interesting.`
         : `I’ve got ${creatorName}’s answers on file. Now I need yours. Let’s see where you line up and where you surprise each other.`,
