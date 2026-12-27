@@ -57,6 +57,9 @@ function EmptyTable({ children = 'Nothing to review yet.' }) {
 }
 
 export default function PlatformAdmin() {
+  useEffect(() => {
+    if (window.localStorage.getItem('connection-theory-palette') === 'classic') document.documentElement.dataset.palette = 'classic'
+  }, [])
   const [user, setUser] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
   const [loginBusy, setLoginBusy] = useState(false)
