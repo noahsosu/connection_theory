@@ -158,7 +158,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
     const heading = card.type === 'group-roster' ? 'PARTICIPANT SCOREBOARD' : card.type === 'group-team' ? 'THE INVESTIGATION TEAM' : card.type === 'group-distribution' ? 'HOW THE SCORES ARE SPREAD' : 'CASE HIGHLIGHTS'
     ctx.fillText(heading, 80, 1080)
     if (card.type === 'group-team') {
-      people.slice(0, 8).forEach((person, index) => {
+      people.slice(0, 6).forEach((person, index) => {
         const col = index % 2
         const row = Math.floor(index / 2)
         const x = 76 + col * 470
@@ -171,7 +171,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
         ctx.fillText(String(person.name).slice(0, 25), x + 20, y + 8)
       })
     } else if (card.type === 'group-distribution') {
-      people.filter((person) => person.score !== null).slice(0, 8).forEach((person, index) => {
+      people.filter((person) => person.score !== null).slice(0, 5).forEach((person, index) => {
         const y = 1140 + index * 70
         ctx.fillStyle = foreground
         ctx.font = '500 22px Arial, sans-serif'
