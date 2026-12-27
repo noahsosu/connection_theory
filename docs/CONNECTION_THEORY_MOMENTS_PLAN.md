@@ -20,7 +20,7 @@ Creators choose which participant-level information is published. Never silently
 ## Visual system
 - Vertical 9:16 social canvas, designed at 1080 × 1920.
 - Bold Spotify Wrapped-inspired scale and composition, using Connection Theory cream, rose, burgundy and restrained antique gold.
-- Keep Connection Theory name/mark unmistakable on every card.
+- Keep Connection Theory name/mark unmistakable on every card, with a clear create-your-own CTA and public URL to support discovery.
 - Use the experience cover image as the visual theme when present. Use readable overlays and contrast protection.
 - When no cover exists, select one of several built-in brand backgrounds deterministically per experience/card type. This keeps a set cohesive and prevents the background changing every refresh.
 - Use the experience's participant photos only in cards where those people are included.
