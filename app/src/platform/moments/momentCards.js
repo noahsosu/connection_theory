@@ -36,6 +36,7 @@ function buildCard({ id, type, title, subtitle, score, displayValue, person, peo
   const coverImage = experience.images?.cover || experience.coverImage || experience.cover_image_url || null
   const kevin = selectKevinMoment({
     mode,
+    title: experience.title,
     score,
     participantCount,
     scoreSpread: spread,
