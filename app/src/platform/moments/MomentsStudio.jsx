@@ -8,32 +8,34 @@ export default function MomentsStudio({ experience, responses, onClose }) {
   const cards = useMemo(() => buildMomentCards(experience, responses), [experience, responses])
   const [activeId, setActiveId] = useState(cards[0]?.id || '')
   const [selectedIds, setSelectedIds] = useState([])
-  const [previewUrl, setPreviewUrl] = useState('')
-  const [previewFile, setPreviewFile] = useState(null)
+  const [previewData, setPreviewData] = useState(null)
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
   const activeCard = cards.find((card) => card.id === activeId) || cards[0]
   const isRoster = activeCard?.type === 'group-roster'
   const currentRosterHasSelection = !isRoster || activeCard.people.some((person) => selectedIds.includes(person.id))
+  const previewKey = `${activeCard?.id || 'none'}|${selectedIds.join(',')}`
+  const previewReady = previewData?.key === previewKey
+  const previewUrl = previewReady ? previewData.url : ''
+  const previewFile = previewReady ? previewData.file : null
 
   useEffect(() => {
     let live = true
-    setPreviewUrl('')
-    setPreviewFile(null)
     if (!activeCard) return undefined
     renderMomentCard(activeCard, selectedIds)
       .then((canvas) => {
         if (!live) return
-        setPreviewUrl(canvas.toDataURL('image/png'))
+        const url = canvas.toDataURL('image/png')
         canvas.toBlob((blob) => {
           if (live && blob) {
-            setPreviewFile(typeof File !== 'undefined' ? new File([blob], `connection-theory-${activeCard.id}.png`, { type: 'image/png' }) : blob)
+            const file = typeof File !== 'undefined' ? new File([blob], `connection-theory-${activeCard.id}.png`, { type: 'image/png' }) : blob
+            setPreviewData({ key: previewKey, url, file })
           }
         }, 'image/png')
       })
       .catch((error) => { if (live) setNotice(error.message || 'Preview could not be generated.') })
     return () => { live = false }
-  }, [activeCard, selectedIds])
+  }, [activeCard, selectedIds, previewKey])
 
   function selectAllParticipants() {
     setSelectedIds((activeCard?.allPeople || []).map((person) => person.id))
