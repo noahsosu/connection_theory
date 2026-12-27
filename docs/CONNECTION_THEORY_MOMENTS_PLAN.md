@@ -87,7 +87,7 @@ Creators choose which participant-level information is published. Never silently
 - [x] Results page opens a Moments Studio for the current experience only.
 - [x] PNG renderer and mobile-native share/download actions implemented.
 - [x] Authenticated results RPC migration prepared to return the experience's existing image URLs.
-- [ ] Run full CI suite and address all failures.
+- [x] Run full CI suite: 75 tests pass, lint has 0 errors (6 existing warnings remain), production build passes.
 - [ ] Test image rendering with real Supabase Storage images and confirm CORS/download behaviour on Android.
 - [ ] Test real individual and group experiences, including large rosters and missing scores.
 - [ ] Apply the prepared Supabase migration only as part of the approved production release.
