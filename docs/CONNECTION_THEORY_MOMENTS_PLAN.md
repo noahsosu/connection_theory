@@ -41,6 +41,14 @@ Creators choose which participant-level information is published. Never silently
 - Preview before sharing. Sharing must be initiated by the creator and never auto-post.
 - Add accessible labels, loading/error states and mobile-first controls.
 
+## Result and card lifecycle
+
+- Cards are derived from the saved results whenever the creator opens that experience's Moments Studio. They are not tied to an annual event or a global collection.
+- Selection is deterministic from experience ID, response ID and card type, so the same result produces the same card/remark/theme when reopened.
+- Each group participant's compatibility score is calculated with the existing scoring function. The group overall percentage is the arithmetic mean of the valid participant scores and is labelled as an average.
+- Group scoreboard cards split into pages of six; together the pages cover every participant. The creator selects participants explicitly before a roster page can be saved/shared.
+- Each PNG includes a clear public-site call to action so viewers can start their own experience.
+
 ## Data and privacy
 - Preserve existing scoring logic and result payloads.
 - Verify that cover image URLs are available to the owner results RPC; add a narrowly scoped migration only if needed. Never expose private image or participant data through public RPCs.
