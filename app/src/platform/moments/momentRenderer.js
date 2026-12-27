@@ -106,15 +106,15 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   ctx.fillStyle = muted
   wrapText(ctx, card.subtitle, 80, 920, 900, 38, 2)
 
-  if (card.type === 'group-roster' || card.type === 'group-highlights') {
+  if (card.type === 'group-roster' || card.type === 'group-highlights' || card.type === 'group-standout' || card.type === 'group-surprise') {
     let people = card.people || []
     if (card.type === 'group-roster' && selectedParticipantIds) {
       const selected = new Set(selectedParticipantIds)
       people = people.filter((person) => selected.has(person.id))
     }
-    if (card.type === 'group-highlights') {
+    if (card.type === 'group-highlights' || card.type === 'group-standout' || card.type === 'group-surprise') {
       const sorted = [...people].filter((person) => person.score !== null).sort((a, b) => b.score - a.score)
-      people = sorted.length > 1 ? [sorted[0], sorted[sorted.length - 1]] : sorted
+      people = card.type === 'group-standout' ? sorted.slice(0, 1) : card.type === 'group-surprise' ? sorted.slice(-1) : sorted.length > 1 ? [sorted[0], sorted[sorted.length - 1]] : sorted
     }
     ctx.fillStyle = foreground
     ctx.font = '700 28px Arial, sans-serif'
@@ -155,6 +155,28 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
       }
     })
   } else if (card.person?.name) {
+    const creatorPortrait = await loadImage(card.creatorImage)
+    const recipientPortrait = await loadImage(card.recipientImage)
+    const drawPortrait = (image, x, label) => {
+      ctx.save()
+      ctx.beginPath()
+      ctx.arc(x + 54, 1045, 54, 0, Math.PI * 2)
+      ctx.clip()
+      if (image) ctx.drawImage(image, x, 991, 108, 108)
+      else {
+        ctx.fillStyle = 'rgba(255,255,255,.22)'
+        ctx.fillRect(x, 991, 108, 108)
+      }
+      ctx.restore()
+      ctx.fillStyle = foreground
+      ctx.font = '500 20px Arial, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(label, x + 54, 1135)
+      ctx.textAlign = 'left'
+    }
+    drawPortrait(creatorPortrait, 280, card.creatorName || 'Creator')
+    drawPortrait(recipientPortrait, 650, card.person.name)
+  }
     ctx.fillStyle = foreground
     ctx.font = '600 30px Arial, sans-serif'
     ctx.fillText('INVOLVED IN THIS INVESTIGATION', 80, 1110)
