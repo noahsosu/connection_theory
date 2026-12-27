@@ -641,3 +641,10 @@
  .account-story-orbit{right:5%;top:12%;width:135px;height:135px}
 }
 @media(max-width:380px){.account-story-kevin{width:39%;height:155px}.account-story-card{max-width:78%}.ct-stage-orbit-label{display:none}}
+
+
+/* Hero secondary action: equal visual weight, quieter outlined treatment */
+.ct-hero-actions .ct-how-button{background:rgba(255,252,248,.78);color:var(--color-burgundy)!important;border:1px solid rgba(116,49,70,.28);box-shadow:none}
+.ct-hero-actions .ct-how-button:hover{background:#f4e7e6;border-color:var(--color-burgundy);color:var(--color-burgundy)!important}
+.ct-hero-actions .ct-how-button span{font-size:16px;line-height:1}
+@media(max-width:600px){.ct-hero-actions{gap:10px;flex-wrap:wrap}.ct-hero-actions .platform-button{padding:13px 15px;font-size:11px}}
