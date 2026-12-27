@@ -13,6 +13,7 @@ import PlatformApp from './platform/PlatformApp'
 import RecipientExperience from './platform/RecipientExperience'
 import ExperienceResults from './platform/ExperienceResults'
 import PlatformAdmin from './platform/PlatformAdmin'
+import RespondentIntroPreview from './platform/RespondentIntroPreview'
 
 function createSubmissionId() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID()
@@ -22,6 +23,9 @@ function createSubmissionId() {
 function App() {
   const { state, dispatch } = useExperienceState()
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  const introPreviewMatch = path.match(/^\/__preview\/respondent-intro\/(individual|group)$/)
+  if (introPreviewMatch) return <RespondentIntroPreview mode={introPreviewMatch[1]} />
 
   const hostname = window.location.hostname.toLowerCase()
   const isPublicPlatformHost = ['connection3.vercel.app', 'connectiontheory.vercel.app'].includes(hostname) || hostname.startsWith('connection-theory-')
