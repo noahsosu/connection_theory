@@ -170,8 +170,8 @@ export function buildMomentCards(experience, responses = []) {
   }))
   cards.push(buildCard({
     id: 'group-overall', type: 'group-overall',
-    title: overall === null ? 'The group case is still open' : `${overall}% group compatibility`,
-    subtitle: `${participantCount} participants investigated`,
+    title: overall === null ? 'The group case is still open' : `${overall}% average group compatibility`,
+    subtitle: `Average of ${participantCount} individual scores`,
     score: overall, people, experience, responseId: 'group-overall',
     mode, participantCount, spread, outlier,
   }))
