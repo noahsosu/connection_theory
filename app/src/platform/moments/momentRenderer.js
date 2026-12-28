@@ -233,13 +233,13 @@ function drawIndividual(ctx, card, portraits, accent, variant) {
   }
 }
 
-function drawGroup(ctx, card, accent, variant, selectedParticipantIds) {
+function drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPortraits = []) {
   let people = (card.people || []).slice(0, 10)
   if (selectedParticipantIds) {
     const selected = new Set(selectedParticipantIds)
     people = people.filter((person) => selected.has(person.id))
   }
-  const title = card.experienceTitle || 'The group investigation'
+  const title = card.experienceTitle || 'The group investigation'\n  const portraitById = new Map((card.people || []).map((person, index) => [person.id, groupPortraits[index]]))
   if (variant % 3 === 0) {
     ctx.fillStyle = BRAND.burgundy; ctx.font = '900 78px Impact, Arial, sans-serif'; ctx.fillText(title.toUpperCase().slice(0, 24), 65, 300)
     ctx.fillStyle = BRAND.gold; ctx.font = '800 28px Arial, sans-serif'; ctx.fillText('THE GROUP CASE FILE', 70, 355)
@@ -261,7 +261,7 @@ function drawGroup(ctx, card, accent, variant, selectedParticipantIds) {
       const x = 540 + Math.cos(angle) * 260, y = 1110 + Math.sin(angle) * 250
       ctx.fillStyle = BRAND.white; roundedRect(ctx, x - 180, y - 45, 360, 90, 18); ctx.fill()
       ctx.strokeStyle = BRAND.gold; ctx.stroke()
-      ctx.fillStyle = BRAND.ink; ctx.font = '800 25px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(p.name).slice(0, 18), x, y - 3)
+      const portrait = portraitById.get(p.id)\n      if (portrait) drawPhoto(ctx, portrait, x - 48, y - 118, 96, 96, 0)\n      ctx.fillStyle = BRAND.ink; ctx.font = '800 25px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(p.name).slice(0, 18), x, y - 3)
       ctx.font = '700 22px Arial, sans-serif'; ctx.fillText(p.score == null ? 'Pending' : `${p.score}%`, x, y + 27)
     }); ctx.textAlign = 'left'
   } else {
@@ -273,7 +273,7 @@ function drawGroup(ctx, card, accent, variant, selectedParticipantIds) {
       ctx.fillStyle = BRAND.white; roundedRect(ctx, x, y, w, 155, 14); ctx.fill()
       ctx.strokeStyle = BRAND.gold; ctx.lineWidth = 2; ctx.stroke()
       ctx.fillStyle = accent; ctx.fillRect(x, y, 13, 155)
-      ctx.fillStyle = BRAND.burgundy; ctx.font = '800 25px Arial, sans-serif'; wrapText(ctx, String(p.name), x + 28, y + 55, w - 45, 30, 2)
+      const portrait = portraitById.get(p.id)\n      if (portrait) drawPhoto(ctx, portrait, x + 12, y + 12, 70, 70, 0)\n      ctx.fillStyle = BRAND.burgundy; ctx.font = '800 25px Arial, sans-serif'; wrapText(ctx, String(p.name), x + (portrait ? 96 : 28), y + 55, w - (portrait ? 112 : 45), 30, 2)
       ctx.font = '900 31px Arial, sans-serif'; ctx.fillText(p.score == null ? '—' : `${p.score}%`, x + 28, y + 120)
     })
     drawScore(ctx, card.score, 'GROUP MATCH', 540, 1600, accent, 125)
@@ -293,8 +293,8 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   const isGroup = card.type.startsWith('group-') || card.type === 'participant-spotlight'
   const dark = variant === 3
   drawPaper(ctx, accent, variant)
-  drawBrand(ctx, dark)
-  if (isGroup) drawGroup(ctx, card, accent, variant, selectedParticipantIds)
+  drawBrand(ctx, variant === 0 || variant === 1 || dark)
+  if (isGroup) drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPortraits)
   else drawIndividual(ctx, card, [creatorPortrait, recipientPortrait], accent, variant)
   const quoteY = isGroup ? 1690 : 1655
   drawKevin(ctx, kevin, card.kevin?.line, 62, quoteY, accent)
