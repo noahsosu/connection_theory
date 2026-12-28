@@ -78,7 +78,25 @@ function buildCard({ id, type, title, subtitle, score, displayValue, person, peo
     allPeople: people || [],
     creatorImage: experience.images?.creator || null,
     recipientImage: experience.images?.recipient || null,
+    kevinContext: {
+      mode, title: experience.title, score, participantCount,
+      scoreSpread: spread, hasOutlier: outlier,
+      experienceId: experience.id, responseId: responseId || id, cardType: type,
+    },
   }
+}
+
+function finalizeKevinSequence(cards) {
+  const usedStatementIds = []
+  return cards.map((card) => {
+    const kevin = selectKevinMoment({
+      ...card.kevinContext,
+      excludedStatementIds: usedStatementIds,
+    })
+    usedStatementIds.push(kevin.statementId)
+    const { kevinContext, ...publicCard } = card
+    return { ...publicCard, kevin }
+  })
 }
 
 export function buildMomentCards(experience, responses = []) {
@@ -182,18 +200,19 @@ export function buildMomentCards(experience, responses = []) {
         mode, participantCount: 1, spread: 0, outlier: false,
       }))
     })
-    return cards.filter((card) => {
+    const eligibleCards = cards.filter((card) => {
       const response = scored.find(({ response }) => card.id.startsWith(`individual-${response.id}-`))
       const comparison = response?.comparison
       const categories = Object.values(comparison?.categoryScores || {}).filter((item) => item.score !== null)
       return isCardEligible(card, {
-        mode, validScoreCount: score === null ? 0 : 1, participantCount: 1,
+        mode, validScoreCount: card.score === null ? 0 : 1, participantCount: 1,
         sharedAnswerCount: comparison?.sharedAnswers?.length || 0,
         differenceCount: comparison?.differences?.length || 0,
         categoryCount: categories.length,
         hasStrongestCategory: categories.length > 0, spread: 0,
       })
-    })
+    }).map((card) => card))
+    return finalizeKevinSequence(eligibleCards)
   }
 
   const people = scored.map(({ response }, index) => ({
@@ -298,11 +317,12 @@ export function buildMomentCards(experience, responses = []) {
       experience, responseId: person.id, mode, participantCount, spread, outlier,
     }))
   })
-  return cards.filter((card) => isCardEligible(card, {
+  const eligibleCards = cards.filter((card) => isCardEligible(card, {
     mode, validScoreCount: validScores.length, participantCount,
     sharedAnswerCount: 0, differenceCount: 0, categoryCount: 0,
     hasStrongestCategory: false, spread,
   }))
+  return finalizeKevinSequence(eligibleCards)
 }
 
 export function getCardPeopleForSharing(card, selectedParticipantIds) {
