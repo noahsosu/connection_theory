@@ -223,6 +223,12 @@ export function buildMomentCards(experience, responses = []) {
     image: response.recipientImage || null,
   }))
   cards.push(buildCard({
+    id: 'group-case-file', type: 'group-case-file',
+    title: 'The group connection file', subtitle: `Evidence collected from ${participantCount} participants`,
+    score: overall, people, experience, responseId: 'group-case-file',
+    mode, participantCount, spread, outlier,
+  }))
+  cards.push(buildCard({
     id: 'group-overall', type: 'group-overall',
     title: overall === null ? 'The group case is still open' : `${overall}% average group compatibility`,
     subtitle: `Average of ${participantCount} individual scores`,
