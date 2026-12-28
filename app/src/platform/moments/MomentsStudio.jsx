@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Download, Share2, X, Check } from 'lucide-react'
+import { Download, Share2, X, Check, RefreshCw, Trash2 } from 'lucide-react'
 import { buildMomentCards } from './momentCards'
 import { downloadMomentCard, renderMomentCard, shareMomentCard } from './momentRenderer'
 import './momentsStudio.css'
 
 export default function MomentsStudio({ experience, responses, onClose }) {
-  const cards = useMemo(() => buildMomentCards(experience, responses), [experience, responses])
+  const [generation, setGeneration] = useState(0)
+  const [trashedIds, setTrashedIds] = useState([])
+  const cards = useMemo(() => buildMomentCards(experience, responses).filter((card) => card.type === 'case-file' || card.type === 'group-case-file'), [experience, responses, generation]).filter((card) => !trashedIds.includes(card.id))
   const [activeId, setActiveId] = useState(cards[0]?.id || '')
   const [selectedIds, setSelectedIds] = useState([])
   const [previewData, setPreviewData] = useState(null)
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
   const activeCard = cards.find((card) => card.id === activeId) || cards[0]
+  useEffect(() => { if (!cards.some((card) => card.id === activeId)) setActiveId(cards[0]?.id || '') }, [cards, activeId])
   const isRoster = activeCard?.type === 'group-roster'
   const currentRosterHasSelection = !isRoster || activeCard.people.some((person) => selectedIds.includes(person.id))
   const previewKey = `${activeCard?.id || 'none'}|${selectedIds.join(',')}`
@@ -79,7 +82,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
     <section className="moments-studio" aria-label="Connection Theory Moments">
       <header className="moments-studio-header">
         <div><span className="platform-kicker">YOUR RESULTS, READY TO SHARE</span><h2>Connection Theory Moments</h2><p>Every completed experience gets its own collection of shareable cards.</p></div>
-        <button type="button" className="moments-close" onClick={onClose} aria-label="Close Moments Studio"><X size={20} /></button>
+        <div className="moments-header-actions"><button type="button" className="moments-regenerate" onClick={() => { setTrashedIds([]); setGeneration((value) => value + 1); setNotice("Fresh Case File cards generated from the latest results.") }}><RefreshCw size={15}/> Regenerate</button><button type="button" className="moments-close" onClick={onClose} aria-label="Close Moments Studio"><X size={20} /></button></div>
       </header>
       {!cards.length ? <div className="moments-empty"><h3>No cards yet</h3><p>Cards will appear here after someone completes this experience.</p></div> : (
         <div className="moments-studio-layout">
@@ -109,7 +112,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
                 </div>
               </div>
             )}
-            <div className="moments-share-actions">
+            <div className="moments-card-management"><span>CASE FILE TEMPLATE · CURRENT RESULTS</span><button type="button" onClick={() => { if (activeCard) setTrashedIds((current) => [...current, activeCard.id]) }} disabled={!activeCard}><Trash2 size={14}/> Trash this card</button></div><div className="moments-share-actions">
               <button type="button" className="moments-download-button" onClick={handleDownload} disabled={Boolean(busy) || !previewFile || !currentRosterHasSelection}><Download size={17}/>{busy === 'download' ? 'Saving…' : previewFile ? 'Save image' : 'Preparing card…'}</button>
               <button type="button" className="moments-share-button" onClick={handleShare} disabled={Boolean(busy) || !previewFile || (isRoster && !selectedIds.length)}><Share2 size={17}/>{busy === 'share' ? 'Sharing…' : previewFile ? 'Share card' : 'Preparing card…'}</button>
             </div>
