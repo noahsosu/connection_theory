@@ -88,18 +88,22 @@ export function selectKevinMoment(context = {}) {
     hasOutlier: Boolean(context.hasOutlier),
   }
   const eligible = STATEMENTS.filter((statement) => isEligible(statement, normalized))
-  const scenarioSpecific = eligible.filter((statement) =>
+  const excluded = new Set(Array.isArray(context.excludedStatementIds) ? context.excludedStatementIds : [])
+  const freshEligible = eligible.filter((statement) => !excluded.has(statement.id))
+  const scenarioSpecific = freshEligible.filter((statement) =>
     statement.minParticipants !== undefined || statement.maxParticipants !== undefined ||
     statement.minSpread !== undefined || statement.maxSpread !== undefined || statement.outlier
   )
   const titleSpecific = eligible.filter((statement) => statement.titleIncludes)
-  const scoreSpecific = eligible.filter((statement) => statement.min !== undefined || statement.max !== undefined)
+  const scoreSpecific = freshEligible.filter((statement) => statement.min !== undefined || statement.max !== undefined)
   const contextualPool = [...scenarioSpecific, ...titleSpecific, ...scoreSpecific]
   const pool = contextualPool.length
     ? [...new Map(contextualPool.map((statement) => [statement.id, statement])).values()]
-    : eligible.length
-      ? eligible
-      : STATEMENTS.filter((statement) => statement.missing)
+    : freshEligible.length
+      ? freshEligible
+      : eligible.length
+        ? eligible
+        : STATEMENTS.filter((statement) => statement.missing)
   const seed = [context.experienceId, context.responseId, context.cardType, normalized.mode, normalized.score, normalized.title].join('|')
   const selected = pool[stableHash(seed) % pool.length]
   const expression = KEVIN_EXPRESSIONS[selected.expression] ? selected.expression : DEFAULT_EXPRESSION
