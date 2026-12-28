@@ -15,6 +15,7 @@ import PlatformApp from './platform/PlatformApp'
 import RecipientExperience from './platform/RecipientExperience'
 import ExperienceResults from './platform/ExperienceResults'
 import PlatformAdmin from './platform/PlatformAdmin'
+import MomentsTestGallery from './platform/moments/MomentsTestGallery'
 
 function createSubmissionId() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID()
@@ -25,7 +26,7 @@ function App() {
   const { state, dispatch } = useExperienceState()
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
-  // The public platform and the standalone demonstration use separate hostnames.
+  // Private QA gallery is available only on Vercel preview deployments.\n  if (path === '/__moments-test') {\n    const previewHost = hostname.startsWith('connection-theory-') && hostname.endsWith('.vercel.app')\n    return previewHost ? <MomentsTestGallery /> : <main style={{ padding: 32 }}>This private test gallery is available on preview deployments only.</main>\n  }\n\n  // The public platform and the standalone demonstration use separate hostnames.
   const hostname = window.location.hostname.toLowerCase()
   const isPublicPlatformHost = ['connection3.vercel.app', 'connectiontheory.vercel.app'].includes(hostname) || hostname.startsWith('connection-theory-')
   if (isPublicPlatformHost && path === '/') return <PlatformApp route="/platform" />
