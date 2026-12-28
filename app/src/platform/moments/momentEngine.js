@@ -94,7 +94,7 @@ export function selectKevinMoment(context = {}) {
     statement.minParticipants !== undefined || statement.maxParticipants !== undefined ||
     statement.minSpread !== undefined || statement.maxSpread !== undefined || statement.outlier
   )
-  const titleSpecific = eligible.filter((statement) => statement.titleIncludes)
+  const titleSpecific = freshEligible.filter((statement) => statement.titleIncludes)
   const scoreSpecific = freshEligible.filter((statement) => statement.min !== undefined || statement.max !== undefined)
   const contextualPool = [...scenarioSpecific, ...titleSpecific, ...scoreSpecific]
   const pool = contextualPool.length
