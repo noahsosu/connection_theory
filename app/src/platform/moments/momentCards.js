@@ -32,6 +32,29 @@ function getOutlier(scores) {
   return valid.some((score) => Math.abs(score - mean) >= 25)
 }
 
+/**
+ * Eligibility rules keep the collection evidence-led instead of filling it
+ * with cards that have nothing meaningful to say.
+ */
+function isCardEligible(card, evidence) {
+  const { mode, validScoreCount, participantCount, sharedAnswerCount, differenceCount, categoryCount, hasStrongestCategory, spread } = evidence
+  if (mode === 'individual') {
+    if (card.type === 'shared-answers') return sharedAnswerCount > 0
+    if (card.type === 'different-answers') return differenceCount > 0
+    if (card.type === 'category-breakdown') return categoryCount > 0
+    if (card.type === 'strongest-category') return hasStrongestCategory
+    return true
+  }
+  if (card.type === 'group-range') return validScoreCount >= 2
+  if (card.type === 'group-standout') return validScoreCount >= 1
+  if (card.type === 'group-surprise') return validScoreCount >= 3 && spread >= 15
+  if (card.type === 'group-distribution') return validScoreCount >= 3
+  if (card.type === 'group-highlights') return validScoreCount >= 2
+  if (card.type === 'group-roster') return participantCount > 0
+  if (card.type === 'group-team') return participantCount >= 2
+  return true
+}
+
 function buildCard({ id, type, title, subtitle, score, displayValue, person, people, categoryScores, experience, responseId, mode, participantCount, spread, outlier }) {
   const coverImage = experience.images?.cover || experience.coverImage || experience.cover_image_url || null
   const kevin = selectKevinMoment({
@@ -159,7 +182,18 @@ export function buildMomentCards(experience, responses = []) {
         mode, participantCount: 1, spread: 0, outlier: false,
       }))
     })
-    return cards
+    return cards.filter((card) => {
+      const response = scored.find(({ response }) => card.id.includes(response.id))
+      const comparison = response?.comparison
+      const categories = Object.values(comparison?.categoryScores || {}).filter((item) => item.score !== null)
+      return isCardEligible(card, {
+        mode, validScoreCount: score === null ? 0 : 1, participantCount: 1,
+        sharedAnswerCount: comparison?.sharedAnswers?.length || 0,
+        differenceCount: comparison?.differences?.length || 0,
+        categoryCount: categories.length,
+        hasStrongestCategory: categories.length > 0, spread: 0,
+      })
+    })
   }
 
   const people = scored.map(({ response }, index) => ({
@@ -264,7 +298,11 @@ export function buildMomentCards(experience, responses = []) {
       experience, responseId: person.id, mode, participantCount, spread, outlier,
     }))
   })
-  return cards
+  return cards.filter((card) => isCardEligible(card, {
+    mode, validScoreCount: validScores.length, participantCount,
+    sharedAnswerCount: 0, differenceCount: 0, categoryCount: 0,
+    hasStrongestCategory: false, spread,
+  }))
 }
 
 export function getCardPeopleForSharing(card, selectedParticipantIds) {
