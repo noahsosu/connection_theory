@@ -116,13 +116,21 @@ export function selectKevinMoment(context = {}) {
   }
 }
 
-export function selectMomentTheme({ coverImage, experienceId, cardType } = {}) {
-  const seed = [experienceId, cardType].join('|')
-  const background = DEFAULT_BACKGROUNDS[stableHash(seed) % DEFAULT_BACKGROUNDS.length]
+const EXPERIENCE_PALETTES = {
+  rose: { id: 'rose', background: '#f5a6b8', ink: '#27152d', pop: '#ffdf55', paper: '#fff4e8', accent: '#ff4d78' },
+  sage: { id: 'sage', background: '#a8c8a3', ink: '#172d2b', pop: '#f6e66b', paper: '#f6f4dc', accent: '#f47a52' },
+  midnight: { id: 'midnight', background: '#17152e', ink: '#fff8f0', pop: '#b9a5ff', paper: '#29264b', accent: '#ff6eaa' },
+  ocean: { id: 'ocean', background: '#6bc9e9', ink: '#10263e', pop: '#ffdf58', paper: '#e9fbff', accent: '#3567e8' },
+  amber: { id: 'amber', background: '#f3b64d', ink: '#38200d', pop: '#f9e6b4', paper: '#fff2d2', accent: '#e85c35' },
+}
+
+export function selectMomentTheme({ coverImage, experienceId, cardType, experienceTheme } = {}) {
+  const palette = EXPERIENCE_PALETTES[experienceTheme] || EXPERIENCE_PALETTES.rose
+  const layout = stableHash([experienceId, cardType].join('|')) % 5
   if (typeof coverImage === 'string' && coverImage.trim()) {
-    return { type: 'cover', image: coverImage, fallbackBackgroundId: background.id }
+    return { type: 'cover', image: coverImage, ...palette, layout }
   }
-  return { type: 'default', image: null, ...background }
+  return { type: 'default', image: null, ...palette, layout }
 }
 
 export function getMomentBackgrounds() {
