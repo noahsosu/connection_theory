@@ -1,0 +1,34 @@
+.moments-studio{margin:34px 0;padding:clamp(18px,3vw,30px);background:#fffdfa;border:1px solid var(--color-border);border-radius:18px;box-shadow:0 12px 38px rgba(65,33,47,.06);color:var(--color-ink)}
+.moments-studio-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px}
+.moments-studio-header h2{font:600 clamp(26px,4vw,38px)/1.05 var(--font-display);letter-spacing:-.04em;margin:9px 0}
+.moments-studio-header p,.moments-footnote{font-size:12px;line-height:1.65;color:var(--color-ink-soft);max-width:620px}
+.moments-close{width:38px;height:38px;border:1px solid var(--color-border);border-radius:50%;background:#fff;color:var(--color-ink);display:grid;place-items:center;cursor:pointer}
+.moments-studio-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(280px,1.2fr);gap:26px;align-items:start}
+.moments-card-picker{border:1px solid var(--color-border);border-radius:12px;overflow:hidden;background:#fff}
+.moments-picker-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 15px;background:#f5eeea;border-bottom:1px solid var(--color-border)}
+.moments-picker-heading strong{font-size:12px}.moments-picker-heading span{font-size:8px;letter-spacing:.12em;color:var(--color-ink-soft)}
+.moments-card-option{width:100%;display:grid;grid-template-columns:30px 1fr 18px;gap:10px;align-items:center;text-align:left;padding:13px 14px;border:0;border-bottom:1px solid #eee7e3;background:#fff;color:var(--color-ink);cursor:pointer}
+.moments-card-option:last-child{border-bottom:0}.moments-card-option.is-active{background:#f8edef}
+.moments-card-index{font:600 12px var(--font-display);color:var(--color-burgundy)}
+.moments-card-option strong,.moments-card-option small{display:block}.moments-card-option strong{font-size:11px;line-height:1.4}.moments-card-option small{font-size:9px;text-transform:capitalize;color:var(--color-ink-soft);margin-top:3px}
+.moments-preview-column{display:grid;justify-items:center;gap:14px}
+.moments-preview-frame{width:min(100%,360px);aspect-ratio:9/16;background:#f2e9e5;border-radius:12px;overflow:hidden;box-shadow:0 15px 40px rgba(40,25,35,.18)}
+.moments-preview-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.moments-preview-loading{height:100%;display:grid;place-items:center;color:var(--color-ink-soft);font-size:12px}
+.moments-share-actions{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.moments-share-actions button{min-height:46px;border-radius:9px;padding:10px 14px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:11px;font-weight:700;cursor:pointer}
+.moments-download-button{background:#fff;border:1px solid var(--color-burgundy);color:var(--color-burgundy)}
+.moments-share-button{background:var(--color-burgundy);border:1px solid var(--color-burgundy);color:#fff}
+.moments-share-actions button:disabled{opacity:.5;cursor:wait}
+.moments-notice{width:min(100%,360px);font-size:11px;color:var(--color-burgundy);text-align:center}
+.moments-footnote{width:min(100%,520px);font-size:10px;text-align:center}
+.moments-roster-controls{width:min(100%,420px);padding:14px;border:1px solid var(--color-border);border-radius:10px}
+.moments-roster-controls>strong{font-size:12px}.moments-roster-controls>p{font-size:10px;color:var(--color-ink-soft);margin:5px 0 10px}
+.moments-participant-options{display:grid;gap:7px;max-height:190px;overflow:auto}
+.moments-participant-options label{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;font-size:11px}
+.moments-participant-options b{font-size:11px;color:var(--color-burgundy)}
+.moments-empty{padding:28px;border:1px dashed var(--color-border);border-radius:12px}
+.moments-empty h3{font:600 22px var(--font-display)}.moments-empty p{font-size:12px;color:var(--color-ink-soft);margin-top:6px}
+@media(max-width:760px){.moments-studio-layout{grid-template-columns:1fr}.moments-card-picker{max-height:300px;overflow:auto}.moments-studio-header h2{font-size:27px}.moments-preview-frame{width:min(100%,330px)}}
+
+.moments-roster-actions{display:flex;align-items:center;gap:8px;margin:8px 0 12px}.moments-roster-actions button{border:1px solid var(--color-border);border-radius:6px;background:#fff;padding:6px 9px;font-size:10px;color:var(--color-burgundy);cursor:pointer}.moments-roster-actions span{margin-left:auto;font-size:10px;color:var(--color-ink-soft)}
