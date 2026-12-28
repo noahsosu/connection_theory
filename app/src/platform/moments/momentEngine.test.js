@@ -37,7 +37,8 @@ describe('Connection Theory Moments engine', () => {
   it('uses the experience cover when available', () => {
     const theme = selectMomentTheme({ coverImage: 'data:image/png;base64,abc', experienceId: 'one', cardType: 'cover' })
     expect(theme.type).toBe('cover')
-    expect(theme.fallbackBackgroundId).toBeTruthy()
+    expect(theme.id).toBeTruthy()
+    expect(theme.layout).toBeGreaterThanOrEqual(0)
     expect(getMomentBackgrounds().length).toBeGreaterThanOrEqual(4)
   })
 
@@ -45,7 +46,9 @@ describe('Connection Theory Moments engine', () => {
     const first = selectMomentTheme({ experienceId: 'one', cardType: 'individual' })
     expect(selectMomentTheme({ experienceId: 'one', cardType: 'individual' })).toEqual(first)
     expect(first.type).toBe('default')
-    expect(first.className).toBeTruthy()
+    expect(first.id).toBe('rose')
+    expect(first.background).toBeTruthy()
+    expect(first.layout).toBeGreaterThanOrEqual(0)
   })
 
   it('does not invent a score when evidence is missing', () => {
