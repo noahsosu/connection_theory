@@ -45,6 +45,7 @@ function isCardEligible(card, evidence) {
     if (card.type === 'strongest-category') return hasStrongestCategory
     return true
   }
+  if (card.type === 'group-overall' || card.type === 'group-verdict' || card.type === 'group-average' || card.type === 'group-quick') return validScoreCount >= 1
   if (card.type === 'group-range') return validScoreCount >= 2
   if (card.type === 'group-standout') return validScoreCount >= 1
   if (card.type === 'group-surprise') return validScoreCount >= 3 && spread >= 15
