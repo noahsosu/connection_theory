@@ -50,4 +50,34 @@ describe('buildMomentCards', () => {
     const cards = buildMomentCards(experience, [{ id: 'r1', answers: { q1: 'a', q2: 'b' } }])
     expect(cards.every((card) => card.experienceTitle === experience.title)).toBe(true)
   })
+  it('omits answer-comparison cards when there is no evidence for them', () => {
+    const cards = buildMomentCards(experience, [{
+      id: 'r-identical', recipientName: 'Sam', answers: { q1: 'a', q2: 'b' },
+    }])
+    expect(cards.some((card) => card.type === 'shared-answers')).toBe(true)
+    expect(cards.some((card) => card.type === 'different-answers')).toBe(false)
+    expect(cards.some((card) => card.type === 'category-breakdown')).toBe(true)
+    expect(cards.some((card) => card.type === 'strongest-category')).toBe(true)
+  })
+
+  it('omits group spread and surprise cards when the sample is too small', () => {
+    const cards = buildMomentCards({ ...experience, experienceMode: 'group' }, [
+      { id: 'r1', recipientName: 'Sam', answers: { q1: 'a', q2: 'b' } },
+      { id: 'r2', recipientName: 'Lee', answers: { q1: 'b', q2: 'a' } },
+    ])
+    expect(cards.some((card) => card.type === 'group-range')).toBe(true)
+    expect(cards.some((card) => card.type === 'group-surprise')).toBe(false)
+    expect(cards.some((card) => card.type === 'group-distribution')).toBe(false)
+  })
+
+  it('does not create group comparison cards without valid scores', () => {
+    const cards = buildMomentCards({ ...experience, experienceMode: 'group' }, [
+      { id: 'r1', recipientName: 'Sam', answers: {} },
+      { id: 'r2', recipientName: 'Lee', answers: {} },
+    ])
+    expect(cards.some((card) => card.type === 'group-standout')).toBe(false)
+    expect(cards.some((card) => card.type === 'group-range')).toBe(false)
+    expect(cards.every((card) => card.score === null || Number.isFinite(card.score))).toBe(true)
+  })
+
 })
