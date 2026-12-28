@@ -14,6 +14,7 @@ import RecipientExperience from './platform/RecipientExperience'
 import ExperienceResults from './platform/ExperienceResults'
 import PlatformAdmin from './platform/PlatformAdmin'
 import RespondentIntroPreview from './platform/RespondentIntroPreview'
+import MomentsTestGallery from './platform/moments/MomentsTestGallery'
 
 function createSubmissionId() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID()
@@ -23,6 +24,11 @@ function createSubmissionId() {
 function App() {
   const { state, dispatch } = useExperienceState()
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  if (path === '/__moments-test') {
+    const previewHost = window.location.hostname.endsWith('.vercel.app') && !window.location.hostname.startsWith('connectiontheory.')
+    return previewHost ? <MomentsTestGallery /> : <main style={{ padding: 32 }}>This private test gallery is available on preview deployments only.</main>
+  }
 
   const introPreviewMatch = path.match(/^\/__preview\/respondent-intro\/(individual|group)$/)
   if (introPreviewMatch) return <RespondentIntroPreview mode={introPreviewMatch[1]} />

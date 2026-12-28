@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { loadCustomerExperienceResults } from './experienceResultsApi'
 import { compareExperienceAnswers } from '../lib/platformScoring'
 import { getKevinResultCommentary } from '../lib/platformQuestionnaire'
+import MomentsStudio from './moments/MomentsStudio'
 import './experienceResults.css'
 
 function finalResponseLabel(value) {
@@ -65,6 +66,7 @@ export default function ExperienceResults({ experienceId }) {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [showMoments, setShowMoments] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -89,6 +91,8 @@ export default function ExperienceResults({ experienceId }) {
         <h1>{experience.title}</h1>
         <p className="dashboard-intro">Review responses, compare answers and read the final response.</p><p className="result-score-disclaimer">The comparison is a playful reflection of selected answers, not a scientific compatibility test or a prediction about a relationship.</p>
         <div className="results-overview-stats"><div><strong>{responses.length}</strong><span>responses received</span></div><div><strong>{(experience.questions || []).length}</strong><span>questions in this experience</span></div></div>
+        <section className="results-moments-entry"><div><span className="platform-kicker">YOUR SHAREABLE RESULTS</span><h2>Turn this experience into a moment.</h2><p>Choose from individual reveals, group scorecards and Kevin's verdict. Every experience has its own collection.</p></div><button type="button" className="platform-button" onClick={() => setShowMoments((value) => !value)} disabled={!responses.length}>{showMoments ? 'Close Moments' : 'Open Moments Studio'} <span>↗</span></button></section>
+        {showMoments && responses.length > 0 && <MomentsStudio experience={experience} responses={responses} onClose={() => setShowMoments(false)} />}
         {!Object.keys(experience.creatorAnswers || {}).length && <p className="account-notice">You have not completed your own answers yet. Your side of the comparison will remain blank until you do.</p>}
         {responses.length
           ? <div className="results-response-list">{responses.map((response) => <ResponseComparison key={response.id} experience={experience} response={response} />)}</div>
