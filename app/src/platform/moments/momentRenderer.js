@@ -154,8 +154,12 @@ function drawScore(ctx, card, palette, y = 1120) {
   drawSticker(ctx, card.scoreLabel || 'THE RESULT IS IN', 540, y + 105, .045, palette.pop, palette.ink, 24)
 }
 
-function drawGroup(ctx, card, palette) {
-  const people = card.type === 'group-standout' ? [...(card.people || [])].sort((a,b) => (b.score ?? -1) - (a.score ?? -1)).slice(0,1) : (card.people || []).slice(0, 8)
+function drawGroup(ctx, card, palette, selectedParticipantIds = null) {
+  let people = card.type === 'group-standout' ? [...(card.people || [])].sort((a,b) => (b.score ?? -1) - (a.score ?? -1)).slice(0,1) : (card.people || []).slice(0, 8)
+  if (card.type === 'group-roster' && selectedParticipantIds) {
+    const selected = new Set(selectedParticipantIds)
+    people = people.filter((person) => selected.has(person.id))
+  }
   ctx.fillStyle = palette.ink
   ctx.font = '900 36px Arial Black, Arial, sans-serif'
   ctx.fillText('THE GROUP CHAT', 70, 1010)
@@ -210,7 +214,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   wrapText(ctx, card.title, 70, headlineY, 940, 58, 2)
   drawScore(ctx, card, palette, headlineY + 230)
 
-  if (isGroup) drawGroup(ctx, card, palette)
+  if (isGroup) drawGroup(ctx, card, palette, selectedParticipantIds)
   else if (card.categoryScores?.length) {
     const start = 1440
     ctx.fillStyle = palette.ink
