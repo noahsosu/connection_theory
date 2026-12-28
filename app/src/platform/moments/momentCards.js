@@ -183,7 +183,7 @@ export function buildMomentCards(experience, responses = []) {
       }))
     })
     return cards.filter((card) => {
-      const response = scored.find(({ response }) => card.id.includes(response.id))
+      const response = scored.find(({ response }) => card.id.startsWith(`individual-${response.id}-`))
       const comparison = response?.comparison
       const categories = Object.values(comparison?.categoryScores || {}).filter((item) => item.score !== null)
       return isCardEligible(card, {
