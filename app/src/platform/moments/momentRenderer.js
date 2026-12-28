@@ -70,44 +70,19 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
   if (line && count < maxLines) ctx.fillText(line, x, y + count * lineHeight)
 }
 
-function drawPaper(ctx, accent, variant) {
+function drawPaper(ctx, accent) {
   ctx.fillStyle = BRAND.cream
   ctx.fillRect(0, 0, WIDTH, HEIGHT)
-  ctx.strokeStyle = '#e4d9ce'
-  ctx.lineWidth = 2
-  for (let y = 100; y < HEIGHT; y += 72) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WIDTH, y); ctx.stroke()
-  }
-  if (variant % 4 === 0) {
-    ctx.fillStyle = BRAND.burgundy
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(410, 0); ctx.lineTo(0, 470); ctx.fill()
-    ctx.fillStyle = accent
-    ctx.beginPath(); ctx.arc(1000, 300, 230, 0, Math.PI * 2); ctx.fill()
-  } else if (variant % 4 === 1) {
-    ctx.fillStyle = BRAND.burgundy
-    ctx.fillRect(0, 0, WIDTH, 370)
-    ctx.fillStyle = accent
-    ctx.fillRect(0, 370, WIDTH, 18)
-    ctx.fillStyle = BRAND.goldSoft
-    ctx.beginPath(); ctx.moveTo(0, 1520); ctx.lineTo(260, 1920); ctx.lineTo(0, 1920); ctx.fill()
-  } else if (variant % 4 === 2) {
-    ctx.fillStyle = BRAND.creamDeep
-    ctx.fillRect(48, 190, 984, 1540)
-    ctx.strokeStyle = BRAND.gold
-    ctx.lineWidth = 4
-    ctx.strokeRect(48, 190, 984, 1540)
-    ctx.fillStyle = accent
-    ctx.beginPath(); ctx.arc(980, 1800, 180, 0, Math.PI * 2); ctx.fill()
-  } else {
-    ctx.fillStyle = BRAND.burgundyDeep
-    ctx.fillRect(0, 0, WIDTH, HEIGHT)
-    ctx.fillStyle = BRAND.cream
-    ctx.fillRect(54, 180, 972, 1570)
-    ctx.fillStyle = accent
-    ctx.fillRect(54, 180, 972, 18)
-  }
+  // Subtle ruled evidence-paper texture.
+  ctx.strokeStyle = '#e9dfd5'; ctx.lineWidth = 2
+  for (let y = 150; y < HEIGHT; y += 78) { ctx.beginPath(); ctx.moveTo(48, y); ctx.lineTo(WIDTH - 48, y); ctx.stroke() }
+  ctx.fillStyle = BRAND.burgundy; ctx.fillRect(0, 0, WIDTH, 170)
+  ctx.fillStyle = BRAND.gold; ctx.fillRect(0, 170, WIDTH, 12)
+  ctx.fillStyle = '#f3e8dc'; ctx.fillRect(45, 220, WIDTH - 90, 1515)
+  ctx.strokeStyle = BRAND.gold; ctx.lineWidth = 3; ctx.strokeRect(45, 220, WIDTH - 90, 1515)
+  ctx.fillStyle = accent; ctx.fillRect(WIDTH - 92, 220, 47, 170)
+  ctx.fillStyle = BRAND.goldSoft; ctx.beginPath(); ctx.moveTo(0, 1710); ctx.lineTo(220, HEIGHT); ctx.lineTo(0, HEIGHT); ctx.fill()
 }
-
 function drawBrand(ctx, light = false) {
   ctx.fillStyle = light ? BRAND.cream : BRAND.burgundy
   ctx.beginPath(); ctx.arc(77, 83, 25, 0, Math.PI * 2); ctx.strokeStyle = BRAND.gold; ctx.lineWidth = 6; ctx.stroke()
@@ -281,7 +256,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   const accent = THEME_ACCENTS[card.theme?.id] || BRAND.rose
   const isGroup = card.type.startsWith('group-') || card.type === 'participant-spotlight'
   const dark = variant === 3
-  drawPaper(ctx, accent, variant)
+  drawPaper(ctx, accent)
   drawBrand(ctx, variant === 0 || variant === 1 || dark)
   if (isGroup) drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPortraits)
   else drawIndividual(ctx, card, [creatorPortrait, recipientPortrait], accent)
