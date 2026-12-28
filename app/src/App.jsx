@@ -26,8 +26,15 @@ function App() {
   const { state, dispatch } = useExperienceState()
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
-  // Private QA gallery is available only on Vercel preview deployments.\n  if (path === '/__moments-test') {\n    const previewHost = hostname.startsWith('connection-theory-') && hostname.endsWith('.vercel.app')\n    return previewHost ? <MomentsTestGallery /> : <main style={{ padding: 32 }}>This private test gallery is available on preview deployments only.</main>\n  }\n\n  // The public platform and the standalone demonstration use separate hostnames.
   const hostname = window.location.hostname.toLowerCase()
+
+  // Private QA gallery is available only on Vercel preview deployments.
+  if (path === '/__moments-test') {
+    const previewHost = hostname.startsWith('connection-theory-') && hostname.endsWith('.vercel.app')
+    return previewHost ? <MomentsTestGallery /> : <main style={{ padding: 32 }}>This private test gallery is available on preview deployments only.</main>
+  }
+
+  // The public platform and the standalone demonstration use separate hostnames.
   const isPublicPlatformHost = ['connection3.vercel.app', 'connectiontheory.vercel.app'].includes(hostname) || hostname.startsWith('connection-theory-')
   if (isPublicPlatformHost && path === '/') return <PlatformApp route="/platform" />
 
