@@ -25,7 +25,12 @@ function App() {
   const { state, dispatch } = useExperienceState()
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
-  if (path === '/__moments-test') {\n    const previewHost = window.location.hostname.endsWith('.vercel.app') && !window.location.hostname.startsWith('connectiontheory.')\n    return previewHost ? <MomentsTestGallery /> : <main style={{ padding: 32 }}>This private test gallery is available on preview deployments only.</main>\n  }\n\n  const introPreviewMatch = path.match(/^\/__preview\/respondent-intro\/(individual|group)$/)
+  if (path === '/__moments-test') {
+    const previewHost = window.location.hostname.endsWith('.vercel.app') && !window.location.hostname.startsWith('connectiontheory.')
+    return previewHost ? <MomentsTestGallery /> : <main style={{ padding: 32 }}>This private test gallery is available on preview deployments only.</main>
+  }
+
+  const introPreviewMatch = path.match(/^\/__preview\/respondent-intro\/(individual|group)$/)
   if (introPreviewMatch) return <RespondentIntroPreview mode={introPreviewMatch[1]} />
 
   const hostname = window.location.hostname.toLowerCase()
