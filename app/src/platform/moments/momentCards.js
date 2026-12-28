@@ -69,7 +69,7 @@ function buildCard({ id, type, title, subtitle, score, displayValue, person, peo
     responseId: responseId || id,
     cardType: type,
   })
-  const theme = selectMomentTheme({ coverImage, experienceId: experience.id, cardType: type })
+  const theme = selectMomentTheme({ coverImage, experienceId: experience.id, cardType: type, experienceTheme: experience.theme })
   return {
     id, type, title, subtitle, score, displayValue: displayValue ?? (score === null ? '—' : `${score}%`), scoreLabel: scoreLabel(score),
     person: person || null, people: people || [], categoryScores: categoryScores || [],
@@ -78,7 +78,7 @@ function buildCard({ id, type, title, subtitle, score, displayValue, person, peo
     participantCount,
     allPeople: people || [],
     creatorImage: experience.images?.creator || null,
-    recipientImage: experience.images?.recipient || null,
+    recipientImage: person?.image || experience.images?.recipient || null,
     kevinContext: {
       mode, title: experience.title, score, participantCount,
       scoreSpread: spread, hasOutlier: outlier,
