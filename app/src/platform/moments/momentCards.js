@@ -211,7 +211,7 @@ export function buildMomentCards(experience, responses = []) {
         categoryCount: categories.length,
         hasStrongestCategory: categories.length > 0, spread: 0,
       })
-    }).map((card) => card))
+    })
     return finalizeKevinSequence(eligibleCards)
   }
 
