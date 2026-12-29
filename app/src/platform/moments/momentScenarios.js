@@ -36,7 +36,7 @@ export const momentScenarios = [
       id: `IND-${String(index + 1).padStart(2, '0')}`,
       label: [ 'Near-perfect connection', 'A few surprising differences', 'Strong shared instincts', 'The unexpected match', 'A case with plot twists', 'Almost perfectly aligned', 'Different perspectives', 'The quiet connection', 'A strong friendship file', 'The final individual test' ][index],
       experience: { ...base, id: `individual-experience-${index + 1}`, creatorName, theme: themes[index % themes.length], connectionType: ['Best Friends','Family','Work Partners','Study Partners','Romantic','Best Friends','Family','Work Partners','Study Partners','Romantic'][index] },
-      responses: [{ ...response(`ind-${index + 1}`, index % 5, 4, recipientName), recipientImage: [0, 2, 4, 6, 8].includes(index) ? '/assets/people/kendra.jpg' : null }],
+      responses: [{ ...response(`ind-${index + 1}`, index * 2, 20, recipientName), recipientImage: [0, 2, 4, 6, 8].includes(index) ? '/assets/people/kendra.jpg' : null }],
     }
   }),
   ...groupCases.map((item, index) => ({
@@ -57,7 +57,7 @@ export const momentScenarios = [
     ['TITLE-05', 'A New Crush Investigation', 'Noah', 'amber', 'Romantic'],
   ].map(([id, title, creatorName, theme, connectionType], index) => ({
     id, label: `Title context: ${title}`,
-    experience: { ...base, id: `title-${id.toLowerCase()}`, title, creatorName, theme },
+    experience: { ...base, id: `title-${id.toLowerCase()}`, title, creatorName, theme, connectionType },
     responses: [{ ...response(id, 1, 20, 'Amara'), recipientImage: index % 2 === 0 ? '/assets/people/kendra.jpg' : null }],
   })),
 ]
