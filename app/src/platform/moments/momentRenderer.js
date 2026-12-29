@@ -245,7 +245,7 @@ function drawIndividual(ctx, card, portraits, accent, variant = 0) {
     ctx.fillStyle = palette.ink; ctx.font = '900 48px Impact, Arial, sans-serif'; ctx.textAlign = 'center'
     ctx.fillText(variant % 2 ? 'THE PEOPLE BEHIND THE FILE' : 'A STORY IN THE ANSWERS', 540, 555)
     ctx.font = '800 32px Arial, sans-serif'; ctx.fillText(names, 540, 640)
-    const symbols = ['♥', '✦', '＋', '◎']
+    const symbols = ['◆', '✦', '＋', '◎']
     evidence.forEach((item, index) => {
       const x = 155 + (index % 2) * 410, y = 780 + Math.floor(index / 2) * 170
       ctx.fillStyle = palette.pop; ctx.font = '900 58px Arial, sans-serif'; ctx.fillText(symbols[index], x, y)
