@@ -70,18 +70,30 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
   if (line && count < maxLines) ctx.fillText(line, x, y + count * lineHeight)
 }
 
-function drawPaper(ctx, accent) {
-  ctx.fillStyle = BRAND.cream
+function drawPaper(ctx, accent, variant = 0) {
+  const palettes = [
+    { bg: '#3a0719', panel: '#fff0df', pop: '#ff286b', ink: '#24101a' },
+    { bg: '#102b4c', panel: '#eaf5ff', pop: '#45c4ef', ink: '#10213b' },
+    { bg: '#32134c', panel: '#f5eaff', pop: '#c77dff', ink: '#241035' },
+    { bg: '#54200d', panel: '#fff0d0', pop: '#ffb52e', ink: '#32170c' },
+  ]
+  const palette = palettes[variant % palettes.length]
+  ctx.fillStyle = palette.bg
   ctx.fillRect(0, 0, WIDTH, HEIGHT)
-  // Subtle ruled evidence-paper texture.
-  ctx.strokeStyle = '#e9dfd5'; ctx.lineWidth = 2
-  for (let y = 150; y < HEIGHT; y += 78) { ctx.beginPath(); ctx.moveTo(48, y); ctx.lineTo(WIDTH - 48, y); ctx.stroke() }
-  ctx.fillStyle = BRAND.burgundy; ctx.fillRect(0, 0, WIDTH, 170)
-  ctx.fillStyle = BRAND.gold; ctx.fillRect(0, 170, WIDTH, 12)
-  ctx.fillStyle = '#f3e8dc'; ctx.fillRect(45, 220, WIDTH - 90, 1515)
-  ctx.strokeStyle = BRAND.gold; ctx.lineWidth = 3; ctx.strokeRect(45, 220, WIDTH - 90, 1515)
-  ctx.fillStyle = accent; ctx.fillRect(WIDTH - 92, 220, 47, 170)
-  ctx.fillStyle = BRAND.goldSoft; ctx.beginPath(); ctx.moveTo(0, 1710); ctx.lineTo(220, HEIGHT); ctx.lineTo(0, HEIGHT); ctx.fill()
+  ctx.fillStyle = palette.pop
+  ctx.globalAlpha = .16
+  ctx.beginPath(); ctx.arc(900, 430, 390, 0, Math.PI * 2); ctx.fill()
+  ctx.beginPath(); ctx.arc(100, 1390, 330, 0, Math.PI * 2); ctx.fill()
+  ctx.globalAlpha = 1
+  ctx.fillStyle = palette.panel
+  ctx.beginPath(); ctx.moveTo(42, 205); ctx.lineTo(1038, 190); ctx.lineTo(1018, 1738); ctx.lineTo(58, 1750); ctx.closePath(); ctx.fill()
+  ctx.fillStyle = palette.pop; ctx.fillRect(42, 205, 16, 1545)
+  ctx.fillStyle = palette.ink; ctx.globalAlpha = .05
+  for (let y = 240; y < 1710; y += 34) ctx.fillRect(78, y, 920, 2)
+  ctx.globalAlpha = 1
+  ctx.fillStyle = palette.pop
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(420, 0); ctx.lineTo(270, 170); ctx.lineTo(0, 220); ctx.closePath(); ctx.fill()
+  ctx._momentPalette = palette
 }
 function drawBrand(ctx, light = false) {
   ctx.fillStyle = light ? BRAND.cream : BRAND.burgundy
@@ -137,22 +149,24 @@ function drawScore(ctx, score, label, x, y, accent, size = 170) {
 }
 
 function drawKevin(ctx, kevin, line, x, y, accent) {
-  if (kevin) {
-    const scale = Math.min(210 / kevin.width, 210 / kevin.height)
-    ctx.drawImage(kevin, x, y - kevin.height * scale + 25, kevin.width * scale, kevin.height * scale)
-  }
-  const bx = x + 205
+  const imageSize = 112
+  const scale = kevin ? Math.min(imageSize / kevin.width, imageSize / kevin.height) : 1
+  const imageW = kevin ? kevin.width * scale : imageSize
+  const imageH = kevin ? kevin.height * scale : imageSize
+  const bx = x + imageW + 18
+  const bubbleW = Math.min(790, WIDTH - bx - 54)
+  const top = y - 138
+  ctx.save()
+  if (kevin) ctx.drawImage(kevin, x, y - imageH + 18, imageW, imageH)
   ctx.fillStyle = BRAND.white
-  roundedRect(ctx, bx, y - 135, 730, 160, 28); ctx.fill()
-  ctx.strokeStyle = BRAND.gold; ctx.lineWidth = 3; ctx.stroke()
-  ctx.fillStyle = BRAND.burgundy; ctx.font = '800 24px Arial, sans-serif'
-  ctx.fillText('KEVIN’S CASE NOTE', bx + 28, y - 94)
-  ctx.fillStyle = BRAND.ink; ctx.font = 'italic 28px Georgia, serif'
-  wrapText(ctx, `“${line || 'The evidence speaks for itself.'}”`, bx + 28, y - 48, 665, 38, 2)
-  ctx.fillStyle = accent
-  ctx.beginPath(); ctx.arc(bx + 700, y - 118, 10, 0, Math.PI * 2); ctx.fill()
+  roundedRect(ctx, bx, top, bubbleW, 138, 24); ctx.fill()
+  ctx.strokeStyle = accent; ctx.lineWidth = 5; ctx.stroke()
+  ctx.fillStyle = accent; ctx.font = '900 21px Arial, sans-serif'
+  ctx.fillText('KEVIN SAYS', bx + 24, top + 35)
+  ctx.fillStyle = BRAND.ink; ctx.font = 'italic 27px Georgia, serif'
+  wrapText(ctx, '“' + (line || 'The evidence speaks for itself.') + '”', bx + 24, top + 78, bubbleW - 48, 34, 2)
+  ctx.restore()
 }
-
 function drawFooter(ctx, light = false) {
   ctx.strokeStyle = light ? '#d8c9bb' : '#8b6b79'; ctx.lineWidth = 2
   ctx.beginPath(); ctx.moveTo(70, 1810); ctx.lineTo(1010, 1810); ctx.stroke()
@@ -163,32 +177,77 @@ function drawFooter(ctx, light = false) {
   ctx.textAlign = 'left'
 }
 
-function drawIndividual(ctx, card, portraits, accent) {
-  const creator = portraits[0]
-  const recipient = portraits[1]
+function drawIndividual(ctx, card, portraits, accent, variant = 0) {
+  const creator = portraits[0], recipient = portraits[1]
   const creatorName = card.creatorName || 'The creator'
   const recipientName = card.person?.name || 'Their person'
-  ctx.fillStyle = BRAND.burgundy
-  ctx.font = '900 76px Impact, Arial, sans-serif'
-  ctx.fillText('THE CONNECTION FILE', 66, 286)
-  ctx.fillStyle = BRAND.gold
-  ctx.font = '700 22px Arial, sans-serif'
-  ctx.fillText('PRIVATE INVESTIGATION  /  CONNECTION THEORY', 72, 330)
-  const photos = [{ image: creator, x: 100, y: 405, rotation: -0.055, name: creatorName }, { image: recipient, x: 585, y: 405, rotation: 0.055, name: recipientName }]
-  photos.forEach(({ image, x, y, rotation, name }) => {
-    if (!image) return
-    drawPhoto(ctx, image, x, y, 385, 430, rotation)
-    drawTape(ctx, x + 65, y + 8, -0.11)
-    ctx.fillStyle = BRAND.ink
-    ctx.font = '800 ' + fitText(ctx, name, 360, 31, 20) + 'px Arial, sans-serif'
-    ctx.textAlign = 'center'; ctx.fillText(name, x + 192, y + 480); ctx.textAlign = 'left'
-  })
-  ctx.fillStyle = BRAND.burgundy; ctx.font = '800 29px Arial, sans-serif'; ctx.textAlign = 'center'
-  ctx.fillText(creatorName + '  +  ' + recipientName, 540, 1000); ctx.textAlign = 'left'
-  drawStamp(ctx, 'EVIDENCE REVIEWED', 540, 1080, accent)
-  drawScore(ctx, card.score, card.scoreLabel, 540, 1335, accent, 205)
-  ctx.fillStyle = BRAND.ink; ctx.font = 'italic 27px Georgia, serif'; ctx.textAlign = 'center'
-  wrapText(ctx, card.subtitle || 'Two perspectives. One investigation.', 540, 1480, 820, 38, 2)
+  const names = creatorName + '  +  ' + recipientName
+  const score = card.score === null || card.score === undefined ? '—' : String(card.score) + '%'
+  const palette = ctx._momentPalette || { bg: BRAND.burgundy, panel: BRAND.cream, pop: accent, ink: BRAND.ink }
+  const hasBothPhotos = Boolean(creator && recipient)
+  const headlines = ['THE CONNECTION FILE', 'TWO PEOPLE. ONE STORY.', 'THE EVIDENCE IS IN.', 'A CONNECTION WORTH SHARING.']
+  ctx.fillStyle = palette.ink; ctx.font = '900 70px Impact, Arial, sans-serif'
+  ctx.fillText(headlines[variant % 4], 76, 300)
+  ctx.fillStyle = palette.pop; ctx.font = '800 23px Arial, sans-serif'
+  ctx.fillText('CONNECTION THEORY  /  MOMENTS', 82, 346)
+
+  if (hasBothPhotos) {
+    if (variant % 4 === 0) {
+      drawPhoto(ctx, creator, 105, 405, 390, 390, -.055)
+      drawPhoto(ctx, recipient, 570, 405, 390, 390, .055)
+      drawTape(ctx, 170, 410, -.1); drawTape(ctx, 875, 410, .1)
+      ctx.fillStyle = palette.ink; ctx.font = '900 32px Arial, sans-serif'; ctx.textAlign = 'center'
+      ctx.fillText(creatorName, 300, 850); ctx.fillText(recipientName, 765, 850); ctx.textAlign = 'left'
+    } else if (variant % 4 === 1) {
+      drawPhoto(ctx, creator, 100, 405, 520, 520, -.035)
+      drawPhoto(ctx, recipient, 475, 560, 500, 500, .045)
+      ctx.fillStyle = palette.pop; ctx.font = '900 34px Arial, sans-serif'
+      ctx.fillText(creatorName.toUpperCase(), 115, 1000)
+      ctx.fillText(recipientName.toUpperCase(), 625, 1120)
+    } else if (variant % 4 === 2) {
+      drawPhoto(ctx, creator, 100, 425, 820, 440, -.018)
+      drawPhoto(ctx, recipient, 260, 875, 660, 390, .025)
+      ctx.fillStyle = palette.ink; ctx.font = '900 29px Arial, sans-serif'; ctx.textAlign = 'center'
+      ctx.fillText(names, 540, 1325); ctx.textAlign = 'left'
+    } else {
+      drawPhoto(ctx, creator, 100, 435, 370, 470, -.065)
+      drawPhoto(ctx, recipient, 610, 435, 370, 470, .065)
+      ctx.fillStyle = palette.pop; ctx.font = '900 42px Impact, Arial, sans-serif'; ctx.textAlign = 'center'
+      ctx.fillText('THE DUO', 540, 1010); ctx.textAlign = 'left'
+      ctx.fillStyle = palette.ink; ctx.font = '800 30px Arial, sans-serif'; ctx.textAlign = 'center'
+      ctx.fillText(names, 540, 1060); ctx.textAlign = 'left'
+    }
+  } else {
+    const evidence = (card.categoryScores || []).filter((item) => item.score !== null).slice(0, 4)
+    ctx.fillStyle = palette.pop; ctx.globalAlpha = .18
+    ctx.beginPath(); ctx.arc(540, 735, 245, 0, Math.PI * 2); ctx.fill()
+    ctx.globalAlpha = 1
+    ctx.fillStyle = palette.ink; ctx.font = '900 48px Impact, Arial, sans-serif'; ctx.textAlign = 'center'
+    ctx.fillText(variant % 2 ? 'THE PEOPLE BEHIND THE FILE' : 'A STORY IN THE ANSWERS', 540, 555)
+    ctx.font = '800 32px Arial, sans-serif'; ctx.fillText(names, 540, 640)
+    const symbols = ['♥', '✦', '＋', '◎']
+    evidence.forEach((item, index) => {
+      const x = 155 + (index % 2) * 410, y = 780 + Math.floor(index / 2) * 170
+      ctx.fillStyle = palette.pop; ctx.font = '900 58px Arial, sans-serif'; ctx.fillText(symbols[index], x, y)
+      ctx.fillStyle = palette.ink; ctx.font = '800 25px Arial, sans-serif'; ctx.textAlign = 'left'
+      ctx.fillText(String(item.label).slice(0, 26), x + 62, y - 10)
+      ctx.font = '900 34px Arial, sans-serif'; ctx.fillText(String(Math.round(item.score)) + '%', x + 62, y + 32)
+    })
+    if (!evidence.length) {
+      ctx.fillStyle = palette.ink; ctx.font = '700 29px Georgia, serif'; ctx.textAlign = 'center'
+      wrapText(ctx, card.subtitle || 'Two perspectives, one shared investigation.', 540, 790, 760, 42, 3)
+    }
+    ctx.textAlign = 'left'
+  }
+
+  const scoreY = hasBothPhotos ? (variant % 4 === 2 ? 1510 : 1390) : 1250
+  ctx.fillStyle = palette.pop; roundedRect(ctx, 115, scoreY - 185, 850, 265, 34); ctx.fill()
+  ctx.fillStyle = palette.ink; ctx.textAlign = 'center'
+  ctx.font = '900 30px Arial, sans-serif'; ctx.fillText('COMPATIBILITY SCORE', 540, scoreY - 120)
+  ctx.font = '900 178px Impact, Arial, sans-serif'; ctx.fillText(score, 540, scoreY + 40)
+  ctx.font = '800 25px Arial, sans-serif'; ctx.fillText(card.scoreLabel || 'A connection worth investigating', 540, scoreY + 105)
+  ctx.textAlign = 'left'; ctx.fillStyle = palette.ink; ctx.font = 'italic 26px Georgia, serif'; ctx.textAlign = 'center'
+  wrapText(ctx, card.subtitle || 'Two perspectives. One investigation.', 540, scoreY + 155, 820, 36, 2)
   ctx.textAlign = 'left'
 }
 function drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPortraits = []) {
@@ -256,12 +315,12 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
   const accent = THEME_ACCENTS[card.theme?.id] || BRAND.rose
   const isGroup = card.type.startsWith('group-') || card.type === 'participant-spotlight'
   const dark = variant === 3
-  drawPaper(ctx, accent)
-  drawBrand(ctx, variant === 0 || variant === 1 || dark)
+  drawPaper(ctx, accent, variant)
+  drawBrand(ctx, true)
   if (isGroup) drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPortraits)
-  else drawIndividual(ctx, card, [creatorPortrait, recipientPortrait], accent)
-  const quoteY = isGroup ? 1690 : 1655
-  drawKevin(ctx, kevin, card.kevin?.line, 62, quoteY, accent)
+  else drawIndividual(ctx, card, [creatorPortrait, recipientPortrait], accent, variant)
+  const quoteY = 1690
+  drawKevin(ctx, kevin, card.kevin?.line, 72, quoteY, accent)
   drawFooter(ctx, dark)
   return canvas
 }
