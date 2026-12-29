@@ -319,7 +319,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null, vari
   drawBrand(ctx, true)
   if (isGroup) drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPortraits)
   else drawIndividual(ctx, card, [creatorPortrait, recipientPortrait], accent, variant)
-  const quoteY = 1690
+  const quoteY = 1770
   drawKevin(ctx, kevin, card.kevin?.line, 72, quoteY, accent)
   drawFooter(ctx, dark)
   return canvas
