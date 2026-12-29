@@ -1,4 +1,4 @@
-const questions = Array.from({ length: 4 }, (_, index) => ({
+const questions = Array.from({ length: 20 }, (_, index) => ({
   id: `q${index + 1}`, category: 'custom', isCustom: true,
   options: [{ id: 'a', text: 'Option A' }, { id: 'b', text: 'Option B' }],
 }))
@@ -8,9 +8,10 @@ const names = ['Jordan', 'Alex', 'Taylor', 'Sam', 'Riley', 'Chris', 'Demi', 'Dan
 const base = {
   id: 'scenario-experience', title: 'Friendship investigation',
   creatorName: 'Maya', experienceMode: 'individual', theme: 'rose',
-  questions, creatorAnswers: { q1: 'a', q2: 'a', q3: 'a', q4: 'a' },
+  questions, creatorAnswers: Object.fromEntries(Array.from({ length: 20 }, (_, index) => [`q${index + 1}`, 'a'])),
+  images: { creator: '/assets/people/noah.jpg' },
 }
-const response = (id, mismatchCount = 0, answeredCount = 4, recipientName = '') => {
+const response = (id, mismatchCount = 0, answeredCount = 20, recipientName = '') => {
   const answers = {}
   for (let index = 0; index < answeredCount; index += 1) answers[`q${index + 1}`] = index < mismatchCount ? 'b' : 'a'
   return { id, recipientName: recipientName || names[(Number(String(id).match(/\\d+/)?.[0]) || 1) % names.length], answers }
@@ -34,29 +35,29 @@ export const momentScenarios = [
     return {
       id: `IND-${String(index + 1).padStart(2, '0')}`,
       label: [ 'Near-perfect connection', 'A few surprising differences', 'Strong shared instincts', 'The unexpected match', 'A case with plot twists', 'Almost perfectly aligned', 'Different perspectives', 'The quiet connection', 'A strong friendship file', 'The final individual test' ][index],
-      experience: { ...base, id: `individual-experience-${index + 1}`, creatorName, theme: themes[index % themes.length] },
-      responses: [response(`ind-${index + 1}`, index % 5, 4, recipientName)],
+      experience: { ...base, id: `individual-experience-${index + 1}`, creatorName, theme: themes[index % themes.length], connectionType: ['Best Friends','Family','Work Partners','Study Partners','Romantic','Best Friends','Family','Work Partners','Study Partners','Romantic'][index] },
+      responses: [{ ...response(`ind-${index + 1}`, index * 2, 20, recipientName), recipientImage: [0, 2, 4, 6, 8].includes(index) ? '/assets/people/kendra.jpg' : null }],
     }
   }),
   ...groupCases.map((item, index) => ({
     id: `GRP-${String(index + 1).padStart(2, '0')}`, label: item.label,
-    experience: { ...base, id: `group-experience-${index + 1}`, title: ['Maya’s Circle','The Inner Circle','The Weekend Crew','The Study Group','The Chaos Collective'][index % 5], experienceMode: 'group', theme: themes[(index + 2) % themes.length] },
-    responses: item.ids.map((id, i) => response(id, item.mismatches[i], 4, names[i % names.length])),
+    experience: { ...base, id: `group-experience-${index + 1}`, title: ['Maya’s Circle','The Inner Circle','The Weekend Crew','The Study Group','The Chaos Collective'][index % 5], experienceMode: 'group', theme: themes[(index + 2) % themes.length], connectionType: ['Friend Group','Study Partners','Work Team','Best Friends','The Inner Circle'][index % 5] },
+    responses: item.ids.map((id, i) => ({ ...response(id, item.mismatches[i] * 4, 20, names[i % names.length]), recipientImage: i % 3 === 0 ? '/assets/people/kendra.jpg' : null })),
   })),
-  { id: 'EDGE-01', label: 'No responses yet', experience: { ...base, experienceMode: 'group', theme: 'rose' }, responses: [] },
-  { id: 'EDGE-02', label: 'Only one group participant', experience: { ...base, experienceMode: 'group', theme: 'sage' }, responses: [response('solo', 1, 4, 'Jordan')] },
-  { id: 'EDGE-03', label: 'All participant answers missing', experience: { ...base, experienceMode: 'group', theme: 'midnight' }, responses: [{ id: 'blank-1', recipientName: 'Taylor', answers: {} }, { id: 'blank-2', recipientName: 'Sam', answers: {} }] },
-  { id: 'EDGE-04', label: 'Only one answered question', experience: { ...base, theme: 'ocean' }, responses: [response('partial', 0, 1, 'Riley')] },
-  { id: 'EDGE-05', label: 'No configured questions', experience: { ...base, questions: [], creatorAnswers: {}, theme: 'amber' }, responses: [response('no-questions', 0, 0, 'Chris')] },
+  { id: 'EDGE-01', label: 'No responses yet', experience: { ...base, experienceMode: 'group', theme: 'rose', connectionType: 'Friend Group' }, responses: [] },
+  { id: 'EDGE-02', label: 'Only one group participant', experience: { ...base, experienceMode: 'group', theme: 'sage', connectionType: 'Best Friends' }, responses: [{ ...response('solo', 4, 20, 'Jordan'), recipientImage: '/assets/people/kendra.jpg' }] },
+  { id: 'EDGE-03', label: 'All participant answers missing', experience: { ...base, experienceMode: 'group', theme: 'midnight', connectionType: 'Friend Group' }, responses: [{ id: 'blank-1', recipientName: 'Taylor', answers: {} }, { id: 'blank-2', recipientName: 'Sam', answers: {} }] },
+  { id: 'EDGE-04', label: 'Only one answered question', experience: { ...base, theme: 'ocean', connectionType: 'Best Friends' }, responses: [{ ...response('partial', 0, 1, 'Riley'), recipientImage: '/assets/people/kendra.jpg' }] },
+  { id: 'EDGE-05', label: 'No configured questions', experience: { ...base, questions: [], creatorAnswers: {}, theme: 'amber', connectionType: 'Connection' }, responses: [response('no-questions', 0, 0, 'Chris')] },
   ...[
-    ['TITLE-01', 'Best Friend Case', 'Maya', 'rose'],
-    ['TITLE-02', 'Family Connection File', 'Alex', 'sage'],
-    ['TITLE-03', 'Work Team Investigation', 'Jordan', 'midnight'],
-    ['TITLE-04', 'Campus Friendship Test', 'Taylor', 'ocean'],
-    ['TITLE-05', 'A New Crush Investigation', 'Noah', 'amber'],
-  ].map(([id, title, creatorName, theme]) => ({
+    ['TITLE-01', 'Best Friend Case', 'Maya', 'rose', 'Best Friends'],
+    ['TITLE-02', 'Family Connection File', 'Alex', 'sage', 'Family'],
+    ['TITLE-03', 'Work Team Investigation', 'Jordan', 'midnight', 'Work Partners'],
+    ['TITLE-04', 'Campus Friendship Test', 'Taylor', 'ocean', 'Study Partners'],
+    ['TITLE-05', 'A New Crush Investigation', 'Noah', 'amber', 'Romantic'],
+  ].map(([id, title, creatorName, theme, connectionType], index) => ({
     id, label: `Title context: ${title}`,
-    experience: { ...base, id: `title-${id.toLowerCase()}`, title, creatorName, theme },
-    responses: [response(id, 1, 4, 'Amara')],
+    experience: { ...base, id: `title-${id.toLowerCase()}`, title, creatorName, theme, connectionType },
+    responses: [{ ...response(id, 1, 20, 'Amara'), recipientImage: index % 2 === 0 ? '/assets/people/kendra.jpg' : null }],
   })),
 ]

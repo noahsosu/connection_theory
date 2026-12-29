@@ -23,15 +23,19 @@ export default function MomentsTestGallery() {
   const [selected, setSelected] = useState(0)
   const [error, setError] = useState('')
   const scenario = momentScenarios.find((item) => item.id === activeId) || momentScenarios[0]
-  const cards = useMemo(() => buildMomentCards(scenario.experience, scenario.responses), [scenario])
+  const cards = useMemo(() => {
+    const generated = buildMomentCards(scenario.experience, scenario.responses)
+    const primaryType = scenario.experience.experienceMode === 'group' ? 'group-case-file' : 'case-file'
+    return generated.filter((card) => card.type === primaryType)
+  }, [scenario])
   useEffect(() => {
     let cancelled = false
     setImages([])
     setSelected(0)
     setError('')
-    Promise.all(cards.map(async (card) => {
+    Promise.all(cards.map(async (card, index) => {
       const ids = card.type === 'group-roster' ? card.people.map((person) => person.id) : null
-      const canvas = await renderMomentCard(card, ids)
+      const canvas = await renderMomentCard(card, ids, index)
       return canvas.toDataURL('image/png')
     })).then((urls) => { if (!cancelled) setImages(urls) })
       .catch((reason) => { if (!cancelled) setError(reason?.message || 'Could not render the scenario cards.') })
@@ -45,7 +49,7 @@ export default function MomentsTestGallery() {
       <header style={styles.header}>
         <div><div style={{ letterSpacing: 2, fontSize: 12, fontWeight: 800 }}>CONNECTION THEORY · PRIVATE QA</div>
           <h1 style={{ margin: '8px 0 4px', fontSize: 30 }}>Moments design preview</h1>
-          <div style={styles.muted}>30 sample scenarios · Connection Theory branded card compositions · no customer data</div></div>
+          <div style={styles.muted}>30 scenarios · one fully populated compatibility poster per condition · no customer data</div></div>
         <button style={styles.button} onClick={() => window.location.assign('/')}>Return to app</button>
       </header>
       <div style={styles.layout}>
@@ -62,7 +66,8 @@ export default function MomentsTestGallery() {
           <div style={styles.panel}>
             <div style={{ fontSize: 12, fontWeight: 800, color: '#8a5265' }}>{scenario.id}</div>
             <h2 style={{ margin: '5px 0 8px' }}>{scenario.label}</h2>
-            <div style={styles.muted}>{scenario.experience.experienceMode} mode · {scenario.responses.length} response(s) · {cards.length} generated card(s)</div>
+            <div style={styles.muted}>{scenario.experience.experienceMode} mode · {scenario.responses.length} response(s) · {cards.length} poster · PNG export 1080 × 1920 (9:16)</div>
+            <div style={{ ...styles.muted, marginTop: 6 }}>Photo condition: {scenario.experience.images?.creator && scenario.responses.some((item) => item.recipientImage) ? 'photo-enabled fixtures included' : 'no-photo / incomplete-photo fixtures'} · only two available participant photos are shown together.</div>
             <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginTop: 12, fontSize: 13 }}>
               <span>Scores: {scores.length ? [...new Set(scores)].join('%, ') + '%' : 'none'}</span>
               <span>Card formats: {types.length}</span>
@@ -74,7 +79,8 @@ export default function MomentsTestGallery() {
             {images[selected] ? <img src={images[selected]} alt={activeCard.title} style={styles.thumb} /> : <div style={{ ...styles.thumb, aspectRatio: '9/16' }} />}
             <div><div style={styles.muted}>{selected + 1} of {cards.length} · {activeCard.type}</div>
               <h3>{activeCard.title}</h3><p>{activeCard.subtitle}</p>
-              <p><b>Score:</b> {activeCard.score === null ? 'Not available' : activeCard.score + '%'}</p>
+              <p><b>Score:</b> {activeCard.score === null ? 'Not available (insufficient answers)' : activeCard.score + '%'}</p>
+              <p><b>Export:</b> 1080 × 1920 PNG · 9:16 story format</p>
               <p><b>Kevin:</b> {activeCard.kevin?.line}</p>
               <button style={styles.button} onClick={() => { const link = document.createElement('a'); link.href = images[selected]; link.download = `moments-${scenario.id}-${activeCard.type}.png`; link.click() }} disabled={!images[selected]}>Download PNG</button>
               <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
