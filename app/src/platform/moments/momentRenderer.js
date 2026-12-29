@@ -1,3 +1,4 @@
+import { drawCompatibilityPoster } from './compatibilityPosterTemplate'
 const WIDTH = 1080
 const HEIGHT = 1920
 
@@ -388,17 +389,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null, vari
     loadImage(card.creatorImage), loadImage(card.person?.image || card.recipientImage), loadImage(card.kevin?.image),
   ])
   const groupPortraits = await Promise.all((card.people || []).map((person) => loadImage(person.image)))
-  const variant = hash(`${card.id}|${variantSeed}`) % 4
-  const accent = THEME_ACCENTS[card.theme?.id] || BRAND.rose
-  const isGroup = card.type.startsWith('group-') || card.type === 'participant-spotlight'
-  const dark = variant === 3
-  drawPaper(ctx, accent, variant)
-  drawBrand(ctx, true)
-  if (isGroup) drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPortraits)
-  else drawIndividual(ctx, card, [creatorPortrait, recipientPortrait], accent, variant)
-  const quoteY = 1695
-  drawKevin(ctx, kevin, card.kevin?.line, 72, quoteY, accent)
-  drawFooter(ctx, dark)
+  drawCompatibilityPoster(ctx, card, [creatorPortrait, recipientPortrait, ...groupPortraits], kevin)
   return canvas
 }
 
