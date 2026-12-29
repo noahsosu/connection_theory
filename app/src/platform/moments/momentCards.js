@@ -56,6 +56,16 @@ function isCardEligible(card, evidence) {
   return true
 }
 
+function inferConnectionType(title = '') {
+  const value = String(title).toLowerCase()
+  if (value.includes('family')) return 'Family'
+  if (value.includes('work') || value.includes('team')) return 'Work Partners'
+  if (value.includes('crush') || value.includes('date') || value.includes('relationship')) return 'Romantic'
+  if (value.includes('study') || value.includes('campus')) return 'Study Partners'
+  if (value.includes('friend') || value.includes('circle') || value.includes('crew')) return 'Best Friends'
+  return 'Connection'
+}
+
 function buildCard({ id, type, title, subtitle, score, displayValue, person, people, categoryScores, experience, responseId, mode, participantCount, spread, outlier }) {
   const coverImage = experience.images?.cover || experience.coverImage || experience.cover_image_url || null
   const kevin = selectKevinMoment({
@@ -75,6 +85,7 @@ function buildCard({ id, type, title, subtitle, score, displayValue, person, peo
     person: person || null, people: people || [], categoryScores: categoryScores || [],
     kevin, theme, experienceTitle: experience.title || 'Connection Theory experience',
     creatorName: experience.creatorName || 'The creator',
+    connectionType: experience.connectionType || inferConnectionType(experience.title),
     participantCount,
     allPeople: people || [],
     creatorImage: experience.images?.creator || null,
