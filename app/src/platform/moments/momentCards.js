@@ -102,7 +102,16 @@ function finalizeKevinSequence(cards) {
 
 export function buildMomentCards(experience, responses = []) {
   const mode = experience.experienceMode === 'group' ? 'group' : 'individual'
-  const scored = responses.map((response) => ({ response, comparison: responseScore(experience, response) }))
+  const minimumEvidence = Math.max(2, Math.ceil((experience.questions || []).length * 0.5))
+  const scored = responses.map((response) => {
+    const comparison = responseScore(experience, response)
+    return {
+      response,
+      comparison: comparison.answeredCount >= minimumEvidence
+        ? comparison
+        : { ...comparison, rawScore: null },
+    }
+  })
   const scores = scored.map(({ comparison }) => clampScore(comparison.rawScore))
   const validScores = scores.filter((score) => score !== null)
   const overall = validScores.length
