@@ -23,7 +23,11 @@ export default function MomentsTestGallery() {
   const [selected, setSelected] = useState(0)
   const [error, setError] = useState('')
   const scenario = momentScenarios.find((item) => item.id === activeId) || momentScenarios[0]
-  const cards = useMemo(() => buildMomentCards(scenario.experience, scenario.responses), [scenario])
+  const cards = useMemo(() => {
+    const generated = buildMomentCards(scenario.experience, scenario.responses)
+    const primaryType = scenario.experience.experienceMode === 'group' ? 'group-case-file' : 'case-file'
+    return generated.filter((card) => card.type === primaryType)
+  }, [scenario])
   useEffect(() => {
     let cancelled = false
     setImages([])
@@ -45,7 +49,7 @@ export default function MomentsTestGallery() {
       <header style={styles.header}>
         <div><div style={{ letterSpacing: 2, fontSize: 12, fontWeight: 800 }}>CONNECTION THEORY · PRIVATE QA</div>
           <h1 style={{ margin: '8px 0 4px', fontSize: 30 }}>Moments design preview</h1>
-          <div style={styles.muted}>30 sample scenarios · Connection Theory branded card compositions · no customer data</div></div>
+          <div style={styles.muted}>30 scenarios · one fully populated compatibility poster per condition · no customer data</div></div>
         <button style={styles.button} onClick={() => window.location.assign('/')}>Return to app</button>
       </header>
       <div style={styles.layout}>
@@ -62,7 +66,7 @@ export default function MomentsTestGallery() {
           <div style={styles.panel}>
             <div style={{ fontSize: 12, fontWeight: 800, color: '#8a5265' }}>{scenario.id}</div>
             <h2 style={{ margin: '5px 0 8px' }}>{scenario.label}</h2>
-            <div style={styles.muted}>{scenario.experience.experienceMode} mode · {scenario.responses.length} response(s) · {cards.length} generated card(s) · PNG export 1080 × 1920 (9:16)</div>
+            <div style={styles.muted}>{scenario.experience.experienceMode} mode · {scenario.responses.length} response(s) · {cards.length} poster · PNG export 1080 × 1920 (9:16)</div>
             <div style={{ ...styles.muted, marginTop: 6 }}>Photo condition: {scenario.experience.images?.creator && scenario.responses.some((item) => item.recipientImage) ? 'photo-enabled fixtures included' : 'no-photo / incomplete-photo fixtures'} · only two available participant photos are shown together.</div>
             <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginTop: 12, fontSize: 13 }}>
               <span>Scores: {scores.length ? [...new Set(scores)].join('%, ') + '%' : 'none'}</span>
