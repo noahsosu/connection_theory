@@ -29,9 +29,9 @@ export default function MomentsTestGallery() {
     setImages([])
     setSelected(0)
     setError('')
-    Promise.all(cards.map(async (card) => {
+    Promise.all(cards.map(async (card, index) => {
       const ids = card.type === 'group-roster' ? card.people.map((person) => person.id) : null
-      const canvas = await renderMomentCard(card, ids)
+      const canvas = await renderMomentCard(card, ids, index)
       return canvas.toDataURL('image/png')
     })).then((urls) => { if (!cancelled) setImages(urls) })
       .catch((reason) => { if (!cancelled) setError(reason?.message || 'Could not render the scenario cards.') })
