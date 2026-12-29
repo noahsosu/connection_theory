@@ -55,7 +55,7 @@ export const momentScenarios = [
     ['TITLE-03', 'Work Team Investigation', 'Jordan', 'midnight'],
     ['TITLE-04', 'Campus Friendship Test', 'Taylor', 'ocean'],
     ['TITLE-05', 'A New Crush Investigation', 'Noah', 'amber'],
-  ].map(([id, title, creatorName, theme]) => ({
+  ].map(([id, title, creatorName, theme], index) => ({
     id, label: `Title context: ${title}`,
     experience: { ...base, id: `title-${id.toLowerCase()}`, title, creatorName, theme },
     responses: [{ ...response(id, 1, 4, 'Amara'), recipientImage: index % 2 === 0 ? '/assets/people/kendra.jpg' : null }],
