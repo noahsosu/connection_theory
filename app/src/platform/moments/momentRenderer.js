@@ -302,7 +302,7 @@ function drawGroup(ctx, card, accent, variant, selectedParticipantIds, groupPort
   }
 }
 
-export async function renderMomentCard(card, selectedParticipantIds = null) {
+export async function renderMomentCard(card, selectedParticipantIds = null, variantSeed = 0) {
   const canvas = document.createElement('canvas')
   canvas.width = WIDTH; canvas.height = HEIGHT
   const ctx = canvas.getContext('2d')
@@ -311,7 +311,7 @@ export async function renderMomentCard(card, selectedParticipantIds = null) {
     loadImage(card.creatorImage), loadImage(card.person?.image || card.recipientImage), loadImage(card.kevin?.image),
   ])
   const groupPortraits = await Promise.all((card.people || []).map((person) => loadImage(person.image)))
-  const variant = hash(card.id) % 4
+  const variant = hash(`${card.id}|${variantSeed}`) % 4
   const accent = THEME_ACCENTS[card.theme?.id] || BRAND.rose
   const isGroup = card.type.startsWith('group-') || card.type === 'participant-spotlight'
   const dark = variant === 3
