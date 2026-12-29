@@ -225,10 +225,10 @@ function drawIndividual(ctx, card, portraits, accent, variant = 0) {
       ctx.fillText(creatorName.toUpperCase(), 115, 1000)
       ctx.fillText(recipientName.toUpperCase(), 625, 1120)
     } else if (variant % 4 === 2) {
-      drawPhoto(ctx, creator, 100, 425, 820, 440, -.018)
-      drawPhoto(ctx, recipient, 260, 875, 660, 390, .025)
-      ctx.fillStyle = palette.ink; ctx.font = '900 29px Arial, sans-serif'; ctx.textAlign = 'center'
-      ctx.fillText(names, 540, 1325); ctx.textAlign = 'left'
+      drawPhoto(ctx, creator, 95, 420, 405, 440, -.035)
+      drawPhoto(ctx, recipient, 575, 420, 405, 440, .035)
+      ctx.fillStyle = palette.ink; ctx.font = '900 32px Arial, sans-serif'; ctx.textAlign = 'center'
+      ctx.fillText(creatorName, 295, 920); ctx.fillText(recipientName, 780, 920); ctx.textAlign = 'left'
     } else {
       drawPhoto(ctx, creator, 100, 435, 370, 470, -.065)
       drawPhoto(ctx, recipient, 610, 435, 370, 470, .065)
@@ -260,7 +260,7 @@ function drawIndividual(ctx, card, portraits, accent, variant = 0) {
     ctx.textAlign = 'left'
   }
 
-  const scoreY = hasBothPhotos ? (variant % 4 === 2 ? 1510 : 1390) : 1250
+  const scoreY = hasBothPhotos ? 1320 : 1250
   ctx.fillStyle = palette.pop; roundedRect(ctx, 115, scoreY - 185, 850, 265, 34); ctx.fill()
   ctx.fillStyle = palette.ink; ctx.textAlign = 'center'
   ctx.font = '900 30px Arial, sans-serif'; ctx.fillText('COMPATIBILITY SCORE', 540, scoreY - 120)
