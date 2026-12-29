@@ -16,7 +16,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
   const activeCard = cards.find((card) => card.id === activeId) || cards[0]
   const isRoster = activeCard?.type === 'group-roster'
   const currentRosterHasSelection = !isRoster || activeCard.people.some((person) => selectedIds.includes(person.id))
-  const previewKey = `${activeCard?.id || 'none'}|${selectedIds.join(',')}`
+  const previewKey = `${activeCard?.id || 'none'}|${selectedIds.join(',')}|${generation}`
   const previewReady = previewData?.key === previewKey
   const previewUrl = previewReady ? previewData.url : ''
   const previewFile = previewReady ? previewData.file : null
@@ -24,7 +24,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
   useEffect(() => {
     let live = true
     if (!activeCard) return undefined
-    renderMomentCard(activeCard, selectedIds)
+    renderMomentCard(activeCard, selectedIds, generation)
       .then((canvas) => {
         if (!live) return
         const url = canvas.toDataURL('image/png')
@@ -37,7 +37,7 @@ export default function MomentsStudio({ experience, responses, onClose }) {
       })
       .catch((error) => { if (live) setNotice(error.message || 'Preview could not be generated.') })
     return () => { live = false }
-  }, [activeCard, selectedIds, previewKey])
+  }, [activeCard, selectedIds, previewKey, generation])
 
   function selectAllParticipants() {
     setSelectedIds((activeCard?.allPeople || []).map((person) => person.id))
