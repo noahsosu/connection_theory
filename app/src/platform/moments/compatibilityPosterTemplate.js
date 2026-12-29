@@ -220,10 +220,23 @@ export function drawCompatibilityPoster(ctx, card, portraits, kevin) {
   } else if (card.people?.length) {
     const people = card.people.slice(0, 4)
     const slots = [[45, 875, 220, 300, -.05], [300, 920, 220, 300, .04], [555, 875, 220, 300, -.04], [810, 920, 220, 300, .05]]
-    people.forEach((person, index) => {
-      const image = person.image ? portraits[2 + (card.people.findIndex((item) => item.id === person.id))] : null
-      if (image) drawPhoto(ctx, image, ...slots[index], person.name)
-    })
+    const availablePhotos = people.map((person) => ({
+      person,
+      image: portraits[2 + (card.people.findIndex((item) => item.id === person.id))],
+    })).filter((item) => item.image)
+    if (availablePhotos.length) {
+      availablePhotos.slice(0, 4).forEach(({ person, image }, index) => drawPhoto(ctx, image, ...slots[index], person.name))
+    } else {
+      ctx.save()
+      ctx.fillStyle = C.yellow
+      ctx.beginPath(); ctx.arc(540, 1080, 205, 0, Math.PI * 2); ctx.fill()
+      ctx.fillStyle = C.navy; ctx.textAlign = 'center'
+      ctx.font = '900 76px Arial Black, Impact, sans-serif'
+      ctx.fillText(people.length + ' PEOPLE', 540, 1065)
+      ctx.font = '800 27px Arial, sans-serif'
+      wrap(ctx, people.slice(0, 5).map((person) => person.name).join('  ·  '), 540, 1130, 520, 38, 3)
+      ctx.restore()
+    }
   } else {
     // No-photo scenario: deliberately no empty photo frames.
     ctx.save()
