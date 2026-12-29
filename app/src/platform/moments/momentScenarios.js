@@ -8,7 +8,7 @@ const names = ['Jordan', 'Alex', 'Taylor', 'Sam', 'Riley', 'Chris', 'Demi', 'Dan
 const base = {
   id: 'scenario-experience', title: 'Friendship investigation',
   creatorName: 'Maya', experienceMode: 'individual', theme: 'rose',
-  questions, creatorAnswers: Object.fromEntries(Array.from({ length: 20 }, (_, index) => [\`q\${index + 1}\`, 'a'])),
+  questions, creatorAnswers: Object.fromEntries(Array.from({ length: 20 }, (_, index) => [`q${index + 1}`, 'a'])),
   images: { creator: '/assets/people/noah.jpg' },
 }
 const response = (id, mismatchCount = 0, answeredCount = 20, recipientName = '') => {
